@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هیراد سافت | نرم‌افزار جامع مدیریت کلینیک کاردرمانی و گفتاردرمانی</title>
+    <style>
+        :root {
+            --primary: #1d4ed8;
+            --primary-dark: #1e3a8a;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Tahoma, 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: #fff;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        header h1 { font-size: 28px; margin-bottom: 12px; }
+        header p { font-size: 16px; max-width: 700px; margin: 0 auto 25px; opacity: 0.92; }
+        .btn {
+            display: inline-block;
+            background: #fff;
+            color: var(--primary-dark);
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+            transition: transform 0.2s;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .container { max-width: 1050px; margin: 40px auto; padding: 0 20px; }
+        .section-title { text-align: center; font-size: 22px; color: var(--primary-dark); margin-bottom: 30px; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary);
+        }
+        .card h3 { font-size: 17px; color: var(--primary-dark); margin-bottom: 10px; }
+        .card p { font-size: 14px; color: var(--muted); }
+        .contact-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            padding: 35px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .contact-box h2 { font-size: 20px; color: var(--primary-dark); margin-bottom: 10px; }
+        .contact-info { font-size: 16px; font-weight: bold; color: var(--primary); margin-top: 15px; }
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 40px;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>نرم‌افزار جامع مدیریت کلینیک کاردرمانی و گفتاردرمانی</h1>
+        <p>راهکاری یکپارچه، سریع و آفلاین برای مدیریت پرونده کودکان، برنامه‌ریزی جلسات درمانگران، امور مالی و صدور فاکتور و گواهی درمان</p>
+        <a href="#contact" class="btn">درخواست نسخه دمو و مشاوره</a>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">امکانات کلیدی نرم‌افزار</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>پرونده الکترونیک کودکان و مراجعین</h3>
+                <p>ثبت و بایگانی کامل مشخصات کودکان، سوابق درمانی و دسترسی سریع به پرونده هر مراجع.</p>
+            </div>
+            <div class="card">
+                <h3>مدیریت نوبت‌ها و جلسات درمانگران</h3>
+                <p>زمان‌بندی دقیق جلسات کاردرمانی و گفتاردرمانی برای هر درمانگر بدون تداخل زمانی.</p>
+            </div>
+            <div class="card">
+                <h3>ثبت گزارش جلسات و گواهی درمان</h3>
+                <p>ثبت روند پیشرفت درمان در هر جلسه و صدور فوری گواهی درمان و فاکتور رسمی برای بیمه‌ها.</p>
+            </div>
+            <div class="card">
+                <h3>حسابداری کلینیک، تعرفه و مالیات</h3>
+                <p>مدیریت تعرفه جلسات، محاسبه مالیات، ثبت هزینه‌های جاری کلینیک و گزارش‌گیری مالی دقیق.</p>
+            </div>
+            <div class="card">
+                <h3>مدیریت کارکنان و محاسبه حقوق</h3>
+                <p>ثبت اطلاعات پرسنل و درمانگران و محاسبه منظم سهم درمانگران و حقوق کارکنان کلینیک.</p>
+            </div>
+            <div class="card">
+                <h3>امنیت بالا و پشتیبان‌گیری خودکار</h3>
+                <p>مدیریت سطح دسترسی کاربران، ثبت تاریخچه فعالیت‌ها (Log) و پشتیبان‌گیری مطمئن از اطلاعات.</p>
+            </div>
+        </div>
+
+        <div class="contact-box" id="contact">
+            <h2>ارتباط با گروه نرم‌افزاری هیراد سافت (HiradSoft)</h2>
+            <p>برای دریافت نسخه آزمایشی، استعلام قیمت یا سفارش نرم‌افزارهای اختصاصی با ما در ارتباط باشید:</p>
+            <div class="contact-info">
+                شماره تماس / واتساپ: 09124205641 | تلگرام: @HiradSoft
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        تمامی حقوق برای گروه نرم‌افزاری هیراد سافت (HiradSoft) محفوظ است.
+    </footer>
+
+</body>
+</html>
