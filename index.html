@@ -54,6 +54,14 @@
             transition: 0.2s;
         }
         .nav-btn:hover { background: var(--primary-dark); }
+        .nav-links { display: flex; gap: 22px; align-items: center; }
+.nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; transition: 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--primary); }
+@media (max-width: 768px) {
+    nav { flex-wrap: wrap; gap: 12px; }
+    .nav-links { order: 3; width: 100%; justify-content: center; border-top: 1px solid var(--border); padding-top: 10px; }
+}
+
         .hero {
             max-width: 1150px;
             margin: 50px auto;
@@ -192,6 +200,13 @@
 <body>
     <nav>
         <div class="brand">هیراد سافت <span>HiradSoft</span></div>
+        <div class="nav-links">
+    <a href="index.html" class="active">صفحه اصلی</a>
+    <a href="features.html">امکانات</a>
+    <a href="survey.html">نظرسنجی</a>
+    <a href="contact.html">تماس با ما</a>
+</div>
+
         <a href="#contact" class="nav-btn">دریافت نسخه دمو</a>
     </nav>
     <section class="hero">
