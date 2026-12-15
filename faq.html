@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سوالات متداول نرم‌افزار کلینیک کاردرمانی و گفتاردرمانی | هیراد سافت</title>
+    <meta name="description" content="پاسخ به سوالات رایج مدیران مراکز توانبخشی درباره نصب آفلاین، محاسبه سهم درمانگر، صدور فاکتور بیمه، امنیت اطلاعات و نسخه دمو نرم‌افزار هیراد سافت.">
+    <link rel="icon" href="data:,">
+    <style>
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e3a8a;
+            --accent: #0ea5e9;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+        }
+        nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .brand { font-size: 20px; font-weight: 800; color: var(--primary-dark); display: flex; align-items: center; gap: 8px; }
+        .brand span { background: var(--primary); color: #fff; padding: 2px 10px; border-radius: 6px; font-size: 13px; }
+        .nav-links { display: flex; gap: 22px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; transition: 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        .nav-btn {
+            background: var(--primary);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .nav-btn:hover { background: var(--primary-dark); }
+        .page-header {
+            background: linear-gradient(135deg, #eff6ff, #f8fafc);
+            padding: 50px 20px 35px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .page-header h1 { font-size: 28px; font-weight: 900; color: var(--primary-dark); margin-bottom: 10px; }
+        .page-header p { color: var(--muted); max-width: 680px; margin: 0 auto; font-size: 15px; }
+        .container { max-width: 920px; margin: 40px auto 70px; padding: 0 20px; }
+        .faq-banner {
+            width: 100%;
+            max-height: 360px;
+            object-fit: cover;
+            border-radius: 18px;
+            margin-bottom: 35px;
+            box-shadow: 0 15px 30px -10px rgba(0,0,0,0.1);
+            border: 3px solid #fff;
+        }
+        .faq-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 26px 28px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 20px -10px rgba(0,0,0,0.04);
+        }
+        .faq-card h2 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .faq-card h2::before {
+            content: "؟";
+            background: #eff6ff;
+            color: var(--primary);
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .faq-card p { font-size: 15px; color: var(--muted); }
+        .split-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            align-items: center;
+            margin: 35px 0;
+            background: #fff;
+            padding: 24px;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+        }
+        .split-box img { width: 100%; border-radius: 12px; }
+        .cta-box {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: #fff;
+            padding: 36px 24px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        .cta-box h3 { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+        .cta-box p { opacity: 0.9; margin-bottom: 20px; font-size: 15px; }
+        .cta-btn {
+            display: inline-block;
+            background: #fff;
+            color: var(--primary-dark);
+            padding: 12px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 15px;
+        }
+        footer { text-align: center; padding: 25px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); background: #fff; }
+        @media (max-width: 768px) {
+            nav { flex-wrap: wrap; gap: 12px; }
+            .nav-links { order: 3; width: 100%; justify-content: center; border-top: 1px solid var(--border); padding-top: 10px; }
+            .split-box { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="brand">هیراد سافت <span>HiradSoft</span></div>
+        <div class="nav-links">
+            <a href="index.html">صفحه اصلی</a>
+            <a href="features.html">امکانات</a>
+            <a href="faq.html" class="active">سوالات متداول</a>
+            <a href="contact.html">تماس با ما</a>
+        </div>
+        <a href="contact.html" class="nav-btn">دریافت نسخه دمو</a>
+    </nav>
+
+    <header class="page-header">
+        <h1>سوالات متداول مدیران کلینیک‌ها</h1>
+        <p>پاسخ به پرتکرارترین پرسش‌ها درباره راه‌اندازی، امنیت اطلاعات، حسابداری و پشتیبانی نرم‌افزار کلینیک هیراد سافت</p>
+    </header>
+
+    <main class="container">
+        <img src="i1.jpg" alt="پذیرش هوشمند کلینیک کاردرمانی و گفتاردرمانی با نرم‌افزار هیراد سافت" class="faq-banner">
+
+        <div class="faq-card">
+            <h2>آیا نرم‌افزار کلینیک هیراد سافت برای کار به اینترنت نیاز دارد؟</h2>
+            <p>خیر؛ برنامه به صورت کاملاً آفلاین و محلی روی سیستم پذیرش کلینیک نصب می‌شود. بنابراین در زمان قطعی یا کندی اینترنت، هیچ وقفه‌ای در نوبت‌دهی، ثبت پرونده کودکان یا صدور قبض ایجاد نمی‌شود.</p>
+        </div>
+
+        <div class="faq-card">
+            <h2>آیا امکان محاسبه خودکار سهم و پورسانت درمانگران وجود دارد؟</h2>
+            <p>بله؛ یکی از مهم‌ترین امکانات نرم‌افزار، محاسبه دقیق سهم هر درمانگر بر اساس تعداد جلسات انجام‌شده، نوع خدمت (کاردرمانی یا گفتاردرمانی) و درصد توافقی در پایان ماه است.</p>
+        </div>
+
+        <div class="split-box">
+            <div>
+                <h3 style="color: var(--primary-dark); font-size: 19px; margin-bottom: 10px;">امنیت اطلاعات و پشتیبان‌گیری خودکار</h3>
+                <p style="color: var(--muted); font-size: 14px;">تمام اطلاعات پرونده‌های پزشکی و مالی منحصراً روی کامپیوتر خود کلینیک نگهداری می‌شوند و به هیچ سرور خارجی ارسال نمی‌شوند. همچنین سیستم بکاپ‌گیری هوشمند از اطلاعات شما محافظت می‌کند.</p>
+            </div>
+            <img src="i2.jpg" alt="امنیت اطلاعات و گزارش‌گیری مالی کلینیک">
+        </div>
+
+        <div class="faq-card">
+            <h2>آیا با این نرم‌افزار می‌توان فاکتور رسمی برای بیمه‌های تکمیلی صادر کرد؟</h2>
+            <p>بله؛ نرم‌افزار دارای بخش اختصاصی صدور گواهی درمان و فاکتور رسمی با درج مهر و مشخصات کلینیک و تعداد جلسات درمانی است تا والدین به راحتی بتوانند هزینه را از بیمه تکمیلی دریافت کنند.</p>
+        </div>
+
+        <div class="faq-card">
+            <h2>نحوه دریافت نسخه آزمایشی (دمو) و آموزش کار با برنامه چگونه است؟</h2>
+            <p>کافی است از طریق پیام‌رسان بله یا تماس تلفنی درخواست خود را ثبت کنید تا فایل نصب نسخه دمو همراه با راهنمای ویدیویی و پشتیبانی نصب آنلاین برای شما ارسال شود.</p>
+        </div>
+
+        <div class="faq-card">
+            <h2>آیا امکان استفاده هم‌زمان روی چند سیستم (شبکه داخلی کلینیک) وجود دارد؟</h2>
+            <p>بله؛ در صورتی که کلینیک شما دارای چند بخش پذیرش یا اتاق مدیریت باشد، نرم‌افزار قابلیت اتصال تحت شبکه داخلی (LAN) را دارد تا مدیر و منشی هم‌زمان به اطلاعات دسترسی داشته باشند.</p>
+        </div>
+
+        <div class="cta-box">
+            <h3>سوال دیگری در ذهن دارید؟</h3>
+            <p>کارشناسان فنی هیراد سافت آماده پاسخگویی و ارائه مشاوره رایگان به شما هستند.</p>
+            <a href="contact.html" class="cta-btn">ارتباط با پشتیبانی و دریافت دمو</a>
+        </div>
+    </main>
+
+    <footer>
+        تمامی حقوق مادی و معنوی این نرم‌افزار متعلق به گروه نرم‌افزاری هیراد سافت (HiradSoft) است.
+    </footer>
+</body>
+</html>
