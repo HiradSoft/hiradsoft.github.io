@@ -1,7 +1,32 @@
 document.addEventListener("DOMContentLoaded", function () {
     const currentPage = window.location.pathname.split("/").pop() || "index.html";
 
-    // ۱. ساخت استایل اختصاصی و ملایم برای منوی بالا و فوتر پایین
+    // ۱. لیست مرکزی تمام مقالات (هر مقاله جدید را فقط اینجا اضافه کنید)
+    const articlesList = [
+        {
+            title: "راهنمای انتخاب بهترین نرم‌افزار مدیریت کلینیک کاردرمانی و گفتاردرمانی",
+            summary: "بررسی مهم‌ترین معیارهای انتخاب نرم‌افزار مراکز توانبخشی، مقایسه سیستم‌های آنلاین و آفلاین و نوبت‌دهی هوشمند.",
+            url: "blog.html",
+            image: "i3.jpg",
+            category: "راهنمای مدیریت"
+        },
+        {
+            title: "روش هوشمند محاسبه سهم درمانگران و صدور فاکتور بیمه در کلینیک",
+            summary: "نحوه محاسبه خودکار پورسانت درمانگران، مدیریت بدهکاران و صدور فوری گواهی درمان برای بیمه‌های تکمیلی.",
+            url: "article-accounting.html",
+            image: "i2.jpg",
+            category: "حسابداری و مالی"
+        },
+        {
+            title: "مزایای پرونده الکترونیک کودکان در کلینیک‌های گفتاردرمانی و کاردرمانی",
+            summary: "جایگزینی پرونده‌های کاغذی با سیستم دیجیتال، ثبت گزارش پیشرفت جلسات و دسترسی سریع درمانگران به سوابق.",
+            url: "article-records.html",
+            image: "i4.jpg",
+            category: "پرونده الکترونیک"
+        }
+    ];
+
+    // ۲. استایل منو، فوتر و کارت‌های مقالات
     const style = document.createElement("style");
     style.innerHTML = `
         #main-menu nav {
@@ -16,23 +41,91 @@ document.addEventListener("DOMContentLoaded", function () {
             font-weight: 500;
             padding: 28px 20px !important;
         }
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 30px;
+        }
+        .article-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -10px rgba(0,0,0,0.06);
+            transition: 0.25s;
+            display: flex;
+            flex-direction: column;
+        }
+        .article-card:hover {
+            transform: translateY(-5px);
+            border-color: #93c5fd;
+        }
+        .article-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+        .article-card-body {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .article-card-tag {
+            align-self: flex-start;
+            background: #eff6ff;
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        .article-card h3 {
+            font-size: 17px;
+            font-weight: 800;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        .article-card p {
+            font-size: 14px;
+            color: #475569;
+            margin-bottom: 18px;
+            flex-grow: 1;
+        }
+        .article-card a {
+            display: inline-block;
+            text-align: center;
+            background: #2563eb;
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .article-card a:hover { background: #1e3a8a; }
     `;
     document.head.appendChild(style);
 
-    // ۲. بارگذاری منوی بالای صفحه
+    // ۳. بارگذاری منوی بالای صفحه
     const headerPlaceholder = document.getElementById("main-menu");
     if (headerPlaceholder) {
         const menuItems = [
-            { title: "صفحه ی اصلی", url: "index.html" },
+            { title: "صفحه اصلی", url: "index.html" },
             { title: "امکانات", url: "features.html" },
             { title: "سوالات متداول", url: "faq.html" },
-            { title: "راهنما و مقالات", url: "blog.html" },
+            { title: "راهنما و مقالات", url: "articles.html" },
             { title: "تماس با ما", url: "contact.html" }
         ];
 
+        const isArticlePage = articlesList.some(a => a.url === currentPage);
+
         let linksHTML = "";
         menuItems.forEach(item => {
-            const isActive = (currentPage === item.url) ? 'class="active"' : '';
+            const isActive = (currentPage === item.url || (item.url === "articles.html" && isArticlePage)) ? 'class="active"' : '';
             linksHTML += `<a href="${item.url}" ${isActive}>${item.title}</a>\n`;
         });
 
@@ -47,7 +140,45 @@ document.addEventListener("DOMContentLoaded", function () {
         `;
     }
 
-    // ۳. بارگذاری فوتر پایین صفحه
+    // ۴. پر کردن خودکار صفحه فهرست مقالات (articles.html)
+    const articlesContainer = document.getElementById("articles-list-container");
+    if (articlesContainer) {
+        let cardsHTML = '<div class="articles-grid">';
+        articlesList.forEach(article => {
+            cardsHTML += `
+                <div class="article-card">
+                    <img src="${article.image}" alt="${article.title}">
+                    <div class="article-card-body">
+                        <span class="article-card-tag">${article.category}</span>
+                        <h3>${article.title}</h3>
+                        <p>${article.summary}</p>
+                        <a href="${article.url}">مطالعه کامل مقاله</a>
+                    </div>
+                </div>
+            `;
+        });
+        cardsHTML += '</div>';
+        articlesContainer.innerHTML = cardsHTML;
+    }
+
+    // ۵. پر کردن خودکار باکس "سایر مقالات" در انتهای هر مقاله
+    const relatedContainer = document.getElementById("related-articles");
+    if (relatedContainer) {
+        const otherArticles = articlesList.filter(a => a.url !== currentPage);
+        if (otherArticles.length > 0) {
+            let relatedHTML = `
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 20px 24px; border-radius: 14px; margin-top: 30px;">
+                    <p style="margin-bottom: 10px; font-weight: 800; color: #1e3a8a; font-size: 16px;">مطالعه سایر مقالات تخصصی هیراد سافت:</p>
+            `;
+            otherArticles.forEach(art => {
+                relatedHTML += `<a href="${art.url}" style="display: block; color: #2563eb; font-weight: 700; text-decoration: none; font-size: 14px; margin-bottom: 8px;">← ${art.title}</a>`;
+            });
+            relatedHTML += '</div>';
+            relatedContainer.innerHTML = relatedHTML;
+        }
+    }
+
+    // ۶. بارگذاری فوتر پایین صفحه
     const footerPlaceholder = document.getElementById("main-footer");
     if (footerPlaceholder) {
         footerPlaceholder.innerHTML = `
