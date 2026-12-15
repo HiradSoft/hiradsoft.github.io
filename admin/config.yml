@@ -1,0 +1,24 @@
+backend:
+  name: github
+  repo: HiradSoft/hiradsoft.github.io
+  branch: main
+  base_url: https://pages.dev
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "posts"
+    label: "مقالات سایت"
+    folder: "_posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "قالب (تغییر ندهید)", name: "layout", widget: "hidden", default: "post" }
+      - { label: "عنوان مقاله (H1)", name: "title", widget: "string" }
+      - { label: "برچسب دسته‌بندی بالای عنوان", name: "category", widget: "string", default: "مدیریت کلینیک" }
+      - { label: "توضیحات متای سئو (Description)", name: "description", widget: "text" }
+      - { label: "کلمات کلیدی سئو (Keywords)", name: "keywords", widget: "string" }
+      - { label: "تصویر شاخص مقاله", name: "image", widget: "image", required: false }
+      - { label: "متن جایگزین تصویر (Alt برای سئو)", name: "image_alt", widget: "string", required: false }
+      - { label: "متن کامل مقاله", name: "body", widget: "markdown" }
