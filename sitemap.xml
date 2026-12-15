@@ -30,7 +30,13 @@
     <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
+   <url>
    <loc>https://hiradsoft.github.io/article-records.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+    </url>
+   <url>
+   <loc>https://hiradsoft.github.io/articles.html</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
 </urlset>
