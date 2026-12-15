@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const headerPlaceholder = document.getElementById("main-menu");
     if (headerPlaceholder) {
         const menuItems = [
-            { title: "صفحه اصلی", url: "index.html" },
+            { title: "صفحه ی اصلی", url: "index.html" },
             { title: "امکانات", url: "features.html" },
             { title: "سوالات متداول", url: "faq.html" },
             { title: "راهنما و مقالات", url: "blog.html" },
