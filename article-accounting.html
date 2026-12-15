@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محاسبه سهم درمانگران و صدور فاکتور بیمه در کلینیک توانبخشی | هیراد سافت</title>
+    <meta name="description" content="راهنمای جامع مدیریت مالی کلینیک کاردرمانی و گفتاردرمانی: روش محاسبه خودکار پورسانت درمانگران، مدیریت جلسات بدهکاران و صدور گواهی درمان بیمه تکمیلی.">
+    <meta name="keywords" content="محاسبه سهم درمانگر کاردرمانی, نرم افزار حسابداری کلینیک گفتاردرمانی, صدور فاکتور بیمه توانبخشی">
+    <link rel="icon" href="data:,">
+    <style>
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e3a8a;
+            --accent: #0ea5e9;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.9;
+        }
+        nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .brand { font-size: 20px; font-weight: 800; color: var(--primary-dark); display: flex; align-items: center; gap: 8px; }
+        .brand span { background: var(--primary); color: #fff; padding: 2px 10px; border-radius: 6px; font-size: 13px; }
+        .nav-links { display: flex; gap: 22px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; transition: 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        .nav-btn {
+            background: var(--primary);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .nav-btn:hover { background: var(--primary-dark); }
+        .article-container {
+            max-width: 860px;
+            margin: 45px auto 70px;
+            padding: 0 20px;
+        }
+        .article-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px 36px;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05);
+        }
+        .article-meta {
+            display: inline-block;
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        .article-box h1 {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--primary-dark);
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        .article-img {
+            width: 100%;
+            max-height: 360px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 28px;
+            border: 1px solid var(--border);
+        }
+        .article-box h2 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin: 28px 0 12px;
+        }
+        .article-box p {
+            font-size: 15px;
+            color: var(--muted);
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+        .article-box ul {
+            margin: 12px 0 22px 0;
+            padding-right: 22px;
+            color: var(--text);
+            font-size: 15px;
+        }
+        .article-box li { margin-bottom: 8px; }
+        .highlight-tip {
+            background: #f0f9ff;
+            border-right: 4px solid var(--primary);
+            padding: 18px 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            font-size: 14px;
+            color: var(--text);
+        }
+        .cta-banner {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: #fff;
+            padding: 32px 24px;
+            border-radius: 16px;
+            text-align: center;
+            margin-top: 35px;
+        }
+        .cta-banner h3 { font-size: 20px; margin-bottom: 10px; }
+        .cta-banner p { color: rgba(255,255,255,0.9); text-align: center; margin-bottom: 18px; }
+        .cta-banner a {
+            display: inline-block;
+            background: #fff;
+            color: var(--primary-dark);
+            padding: 10px 26px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 15px;
+        }
+        @media (max-width: 768px) {
+            nav { flex-wrap: wrap; gap: 12px; }
+            .nav-links { order: 3; width: 100%; justify-content: center; border-top: 1px solid var(--border); padding-top: 10px; }
+            .article-box { padding: 25px 20px; }
+            .article-box h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="main-menu"></div>
+    <script src="menu.js"></script>
+
+    <main class="article-container">
+        <article class="article-box">
+            <span class="article-meta">حسابداری و امور مالی کلینیک</span>
+            <h1>روش هوشمند محاسبه سهم درمانگران و صدور فاکتور بیمه در کلینیک کاردرمانی</h1>
+            
+            <img src="i2.jpg" alt="حسابداری کلینیک کاردرمانی و محاسبه پورسانت درمانگران" class="article-img">
+
+            <p>یکی از حساس‌ترین بخش‌های مدیریت مراکز کاردرمانی و گفتاردرمانی، تسویه‌حساب پایان ماه با درمانگران و ارائه گزارش‌های شفاف به والدین مراجعین است. در بسیاری از کلینیک‌ها، به دلیل تنوع خدمات (ارزیابی اولیه، کاردرمانی جسمی، کاردرمانی ذهنی و گفتاردرمانی) و متفاوت بودن درصد همکاری هر درمانگر، محاسبه دستی با اکسل یا دفترچه زمان بسیار زیادی می‌گیرد و احتمال خطای انسانی را بالا می‌برد.</p>
+
+            <h2>۱. محاسبه دقیق پورسانت و سهم درمانگران بدون خطا</h2>
+            <p>در یک سیستم مالی استاندارد، به محض اینکه حضور مراجع در جلسه توسط منشی ثبت شود، سهم درمانگر و سهم کلینیک به صورت خودکار محاسبه می‌شود. این کار مزایای مهمی برای مدیر مرکز دارد:</p>
+            <ul>
+                <li>امکان تعریف درصدهای متفاوت برای هر درمانگر یا هر نوع خدمت درمانی</li>
+                <li>تفکیک خودکار جلسات برگزارشده از جلسات کنسل‌شده یا غیبت‌های غیرموجه</li>
+                <li>ارائه صورت‌حساب ریز جلسات به هر درمانگر در پایان ماه تنها با یک کلیک</li>
+                <li>جلوگیری از سوءتفاهم‌های مالی و افزایش رضایت شغلی پرسنل کلینیک</li>
+            </ul>
+
+            <h2>۲. صدور فوری گواهی درمان و فاکتور رسمی بیمه تکمیلی</h2>
+            <p>بخش بزرگی از خانواده‌های مراجعه‌کننده به مراکز توانبخشی، برای جبران هزینه‌های درمانی از بیمه‌های تکمیلی استفاده می‌کنند. نوشتن دستی گواهی درمان و شمردن تک‌تک تاریخ جلسات از روی پرونده کاغذی، وقت زیادی از منشی می‌گیرد. با نرم‌افزار تخصصی کلینیک، تاریخ دقیق تمام جلسات انجام‌شده کودک به صورت خودکار در قالب گواهی درمان رسمی و مهرشده چاپ می‌شود.</p>
+
+            <h2>۳. مدیریت پیش‌پرداخت‌ها و پیگیری بدهکاران کلینیک</h2>
+            <p>بسیاری از مراجعین هزینه چند جلسه را به صورت یک‌جا پرداخت می‌کنند یا در برخی جلسات بخشی از هزینه را بدهکار می‌مانند. نرم‌افزار هیراد سافت موجودی حساب هر پرونده را به صورت لحظه‌ای نمایش می‌دهد تا منشی در زمان پذیرش دقیقاً بداند هر مراجع چقدر بستانکار یا بدهکار است.</p>
+
+            <div class="highlight-tip">
+                <strong>توصیه مدیریتی:</strong> خروجی گرفتن از گزارش‌های ماهانه درآمد و هزینه‌های کلینیک در قالب فایل Excel به شما کمک می‌کند روند رشد مرکز خود را در ماه‌های مختلف سال به سادگی تحلیل کنید.
+            </div>
+
+            <div class="cta-banner">
+                <h3>حسابداری کلینیک خود را هوشمند و بی‌دردسر کنید</h3>
+                <p>نسخه آزمایشی نرم‌افزار هیراد سافت را دریافت کنید و بخش محاسبه سهم درمانگران و صدور فاکتور بیمه را از نزدیک ببینید.</p>
+                <a href="contact.html">دریافت نسخه دمو و مشاوره</a>
+            </div>
+        </article>
+    </main>
+
+    <div id="main-footer"></div>
+</body>
+</html>
