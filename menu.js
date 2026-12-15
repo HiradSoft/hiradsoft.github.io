@@ -1,30 +1,49 @@
-document.addEventListener("DOMContentLoaded", function () {
-    const currentPage = window.location.pathname.split("/").pop() || "index.html";
+document.addEventListener("DOMContentLoaded", async function () {
+    const currentPath = window.location.pathname;
+    const currentPage = currentPath.split("/").pop() || "index.html";
 
-    // ۱. لیست مرکزی تمام مقالات (هر مقاله جدید را فقط اینجا اضافه کنید)
-    const articlesList = [
+    // ۱. مقالات قبلی سایت
+    const staticArticles = [
         {
             title: "راهنمای انتخاب بهترین نرم‌افزار مدیریت کلینیک کاردرمانی و گفتاردرمانی",
             summary: "بررسی مهم‌ترین معیارهای انتخاب نرم‌افزار مراکز توانبخشی، مقایسه سیستم‌های آنلاین و آفلاین و نوبت‌دهی هوشمند.",
-            url: "blog.html",
-            image: "i3.jpg",
+            url: "/blog.html",
+            image: "/i3.jpg",
             category: "راهنمای مدیریت"
         },
         {
             title: "روش هوشمند محاسبه سهم درمانگران و صدور فاکتور بیمه در کلینیک",
             summary: "نحوه محاسبه خودکار پورسانت درمانگران، مدیریت بدهکاران و صدور فوری گواهی درمان برای بیمه‌های تکمیلی.",
-            url: "article-accounting.html",
-            image: "i2.jpg",
+            url: "/article-accounting.html",
+            image: "/i2.jpg",
             category: "حسابداری و مالی"
         },
         {
             title: "مزایای پرونده الکترونیک کودکان در کلینیک‌های گفتاردرمانی و کاردرمانی",
             summary: "جایگزینی پرونده‌های کاغذی با سیستم دیجیتال، ثبت گزارش پیشرفت جلسات و دسترسی سریع درمانگران به سوابق.",
-            url: "article-records.html",
-            image: "i4.jpg",
+            url: "/article-records.html",
+            image: "/i4.jpg",
             category: "پرونده الکترونیک"
         }
     ];
+
+    // دریافت خودکار مقالات جدید ساخته‌شده در پنل ادمین
+    let dynamicArticles = [];
+    try {
+        const res = await fetch("/posts.json");
+        if (res.ok) {
+            const posts = await res.json();
+            dynamicArticles = posts.map(p => ({
+                title: p.title,
+                summary: p.description || "",
+                url: p.url,
+                image: p.image || "/i1.jpg",
+                category: p.category || "مقالات تخصصی"
+            }));
+        }
+    } catch (e) {}
+
+    const articlesList = [...dynamicArticles, ...staticArticles];
 
     // ۲. استایل منو، فوتر و کارت‌های مقالات
     const style = document.createElement("style");
@@ -114,18 +133,18 @@ document.addEventListener("DOMContentLoaded", function () {
     const headerPlaceholder = document.getElementById("main-menu");
     if (headerPlaceholder) {
         const menuItems = [
-            { title: "صفحه اصلی", url: "index.html" },
-            { title: "امکانات", url: "features.html" },
-            { title: "سوالات متداول", url: "faq.html" },
-            { title: "راهنما و مقالات", url: "articles.html" },
-            { title: "تماس با ما", url: "contact.html" }
+            { title: "صفحه اصلی", url: "/index.html" },
+            { title: "امکانات", url: "/features.html" },
+            { title: "سوالات متداول", url: "/faq.html" },
+            { title: "راهنما و مقالات", url: "/articles.html" },
+            { title: "تماس با ما", url: "/contact.html" }
         ];
 
-        const isArticlePage = articlesList.some(a => a.url === currentPage);
+        const isArticlePage = articlesList.some(a => a.url === currentPath || a.url === "/" + currentPage);
 
         let linksHTML = "";
         menuItems.forEach(item => {
-            const isActive = (currentPage === item.url || (item.url === "articles.html" && isArticlePage)) ? 'class="active"' : '';
+            const isActive = (currentPath === item.url || "/" + currentPage === item.url || (item.url === "/articles.html" && isArticlePage)) ? 'class="active"' : '';
             linksHTML += `<a href="${item.url}" ${isActive}>${item.title}</a>\n`;
         });
 
@@ -135,7 +154,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <div class="nav-links">
                     ${linksHTML}
                 </div>
-                <a href="contact.html" class="nav-btn">دریافت نسخه دمو</a>
+                <a href="/contact.html" class="nav-btn">دریافت نسخه دمو</a>
             </nav>
         `;
     }
@@ -164,7 +183,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // ۵. پر کردن خودکار باکس "سایر مقالات" در انتهای هر مقاله
     const relatedContainer = document.getElementById("related-articles");
     if (relatedContainer) {
-        const otherArticles = articlesList.filter(a => a.url !== currentPage);
+        const otherArticles = articlesList.filter(a => a.url !== currentPath && a.url !== "/" + currentPage);
         if (otherArticles.length > 0) {
             let relatedHTML = `
                 <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 20px 24px; border-radius: 14px; margin-top: 30px;">
