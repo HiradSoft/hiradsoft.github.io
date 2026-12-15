@@ -8,6 +8,7 @@
     <meta name="description" content="دانلود و معرفی نرم‌افزار جامع مدیریت کلینیک کاردرمانی و گفتاردرمانی هیراد سافت؛ شامل پرونده الکترونیک کودکان، نوبت‌دهی درمانگران، حسابداری، گزارش جلسات و صدور گواهی درمان.">
     <meta name="keywords" content="نرم افزار کاردرمانی, نرم افزار گفتاردرمانی, نرم افزار مدیریت کلینیک توانبخشی, برنامه نوبت دهی کلینیک, هیراد سافت">
     <meta name="robots" content="index, follow">
+    <link rel="icon" href="data:,">
 
     <style>
         @font-face {
@@ -28,6 +29,8 @@
             --primary: #2563eb;
             --primary-dark: #1e3a8a;
             --accent: #0ea5e9;
+            --bale-green: #00b894;
+            --bale-dark: #008f72;
             --bg: #f8fafc;
             --card: #ffffff;
             --text: #0f172a;
@@ -191,8 +194,11 @@
         }
         .cta-section h2 { font-size: 25px; font-weight: 800; margin-bottom: 12px; }
         .cta-section p { opacity: 0.9; max-width: 600px; margin: 0 auto 25px; }
-        .contact-pills { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+        .contact-pills { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; align-items: center; }
         .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             background: rgba(255, 255, 255, 0.15);
             backdrop-filter: blur(5px);
             border: 1px solid rgba(255, 255, 255, 0.3);
@@ -201,6 +207,20 @@
             border-radius: 12px;
             font-weight: 600;
             text-decoration: none;
+            transition: 0.2s;
+        }
+        .pill:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+        .pill.bale-pill {
+            background: var(--bale-green);
+            border-color: var(--bale-green);
+            box-shadow: 0 8px 20px -5px rgba(0, 184, 148, 0.5);
+        }
+        .pill.bale-pill:hover {
+            background: var(--bale-dark);
+            border-color: var(--bale-dark);
         }
         footer { text-align: center; padding: 25px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); background: #fff; }
         @media (max-width: 850px) {
@@ -293,8 +313,14 @@
         <h2>آماده هوشمندسازی کلینیک خود هستید؟</h2>
         <p>برای دریافت نسخه آزمایشی، مشاوره استقرار نرم‌افزار یا سفارش نرم‌افزارهای اختصاصی با گروه هیراد سافت در ارتباط باشید.</p>
         <div class="contact-pills">
-            <span class="pill">تماس و واتساپ: 09124205641</span>
-            <span class="pill">تلگرام: @HiradSoft</span>
+            <a href="tel:09124205641" class="pill">تماس و واتساپ: 09124205641</a>
+            <a href="https://ble.ir" target="_blank" class="pill bale-pill">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    <path d="M9 12l2 2 4-4"></path>
+                </svg>
+                <span>کانال و پشتیبانی بله: Hiradsoft@</span>
+            </a>
         </div>
     </section>
     <footer>
