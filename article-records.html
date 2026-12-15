@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پرونده الکترونیک کودکان در کلینیک گفتاردرمانی و کاردرمانی | هیراد سافت</title>
+    <meta name="description" content="بررسی مزایای پرونده الکترونیک مراجعین در مراکز گفتاردرمانی و کاردرمانی: ثبت ارزیابی اولیه، گزارش پیشرفت جلسات کودکان و دسترسی سریع درمانگران.">
+    <meta name="keywords" content="پرونده الکترونیک گفتاردرمانی, ثبت سوابق درمان کودکان, نرم افزار پرونده پزشکی کاردرمانی, هیراد سافت">
+    <link rel="icon" href="data:,">
+    <style>
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e3a8a;
+            --accent: #0ea5e9;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.9;
+        }
+        nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .brand { font-size: 20px; font-weight: 800; color: var(--primary-dark); display: flex; align-items: center; gap: 8px; }
+        .brand span { background: var(--primary); color: #fff; padding: 2px 10px; border-radius: 6px; font-size: 13px; }
+        .nav-links { display: flex; gap: 22px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; transition: 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        .nav-btn {
+            background: var(--primary);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .nav-btn:hover { background: var(--primary-dark); }
+        .article-container {
+            max-width: 860px;
+            margin: 45px auto 70px;
+            padding: 0 20px;
+        }
+        .article-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px 36px;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05);
+        }
+        .article-meta {
+            display: inline-block;
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        .article-box h1 {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--primary-dark);
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        .article-img {
+            width: 100%;
+            max-height: 360px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 28px;
+            border: 1px solid var(--border);
+        }
+        .article-box h2 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin: 28px 0 12px;
+        }
+        .article-box p {
+            font-size: 15px;
+            color: var(--muted);
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+        .article-box ul {
+            margin: 12px 0 22px 0;
+            padding-right: 22px;
+            color: var(--text);
+            font-size: 15px;
+        }
+        .article-box li { margin-bottom: 8px; }
+        .highlight-tip {
+            background: #f0f9ff;
+            border-right: 4px solid var(--primary);
+            padding: 18px 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            font-size: 14px;
+            color: var(--text);
+        }
+        .related-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 18px 22px;
+            border-radius: 12px;
+            margin-top: 28px;
+        }
+        .cta-banner {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: #fff;
+            padding: 32px 24px;
+            border-radius: 16px;
+            text-align: center;
+            margin-top: 30px;
+        }
+        .cta-banner h3 { font-size: 20px; margin-bottom: 10px; }
+        .cta-banner p { color: rgba(255,255,255,0.9); text-align: center; margin-bottom: 18px; }
+        .cta-banner a {
+            display: inline-block;
+            background: #fff;
+            color: var(--primary-dark);
+            padding: 10px 26px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 15px;
+        }
+        @media (max-width: 768px) {
+            nav { flex-wrap: wrap; gap: 12px; }
+            .nav-links { order: 3; width: 100%; justify-content: center; border-top: 1px solid var(--border); padding-top: 10px; }
+            .article-box { padding: 25px 20px; }
+            .article-box h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="main-menu"></div>
+    <script src="menu.js"></script>
+
+    <main class="article-container">
+        <article class="article-box">
+            <span class="article-meta">پرونده الکترونیک و کیفیت درمان</span>
+            <h1>مزایای پرونده الکترونیک کودکان در کلینیک‌های گفتاردرمانی و کاردرمانی</h1>
+            
+            <img src="i4.jpg" alt="ثبت پرونده الکترونیک کودکان در کلینیک کاردرمانی و گفتاردرمانی" class="article-img">
+
+            <p>در مراکز توانبخشی، کاردرمانی و گفتاردرمانی، پیگیری دقیق روند بهبود کودکان نیازمند ثبت منظم گزارش‌های ارزیابی اولیه، اهداف درمانی و مشاهدات هر جلسه است. نگهداری این سوابق در پوشه‌های کاغذی، علاوه بر اشغال فضای زیاد در بخش پذیرش، پیدا کردن سوابق مراجعین قدیمی را دشوار می‌کند و در صورت آسیب دیدن یا گم شدن برگه، اطلاعات ارزشمند درمانی از بین می‌رود.</p>
+
+            <h2>۱. دسترسی فوری به تاریخچه درمان و ارزیابی‌های اولیه</h2>
+            <p>با استفاده از پرونده الکترونیک در نرم‌افزار کلینیک، منشی و درمانگران می‌توانند تنها با وارد کردن نام کودک، کد ملی یا شماره تماس والدین، در کمتر از دو ثانیه به تمام سوابق مراجع دسترسی پیدا کنند. این قابلیت به ویژه زمانی که کودک هم‌زمان در دو بخش کاردرمانی و گفتاردرمانی جلسات دارد، هماهنگی میان درمانگران را بسیار ساده‌تر می‌کند.</p>
+
+            <h2>۲. ثبت منظم گزارش پیشرفت جلسات و تمرین‌های منزل</h2>
+            <p>ثبت خلاصه فعالیت‌های انجام‌شده در هر جلسه به صورت دیجیتالی، فواید مهمی برای کیفیت خدمات کلینیک به همراه دارد:</p>
+            <ul>
+                <li>امکان مقایسه وضعیت کودک در ابتدای دوره درمان با جلسات فعلی</li>
+                <li>جلوگیری از ناخوانا بودن دست‌خط‌ها در پرونده‌های کاغذی</li>
+                <li>امکان انتقال سریع پرونده کودک به درمانگر جدید در صورت تغییر زمان جلسات</li>
+                <li>حفظ محرمانگی اطلاعات پزشکی کودکان با تعیین سطح دسترسی کاربران</li>
+            </ul>
+
+            <h2>۳. پشتیبان‌گیری مطمئن و جلوگیری از حذف اطلاعات</h2>
+            <p>برخلاف بایگانی‌های فیزیکی که در معرض فرسودگی یا گم شدن قرار دارند، در نرم‌افزار مدیریت کلینیک هیراد سافت تمام اطلاعات روی سیستم خود مرکز ذخیره شده و با قابلیت تهیه نسخه پشتیبان (Backup)، امنیت کامل اطلاعات مراجعین برای سال‌های متوالی تضمین می‌شود.</p>
+
+            <div class="highlight-tip">
+                <strong>نکته کلیدی:</strong> دیجیتالی کردن پرونده‌های کلینیک نه تنها سرعت پاسخگویی به والدین را در پذیرش چند برابر می‌کند، بلکه تصویر حرفه‌ای و مدرن‌تری از مرکز توانبخشی شما در ذهن مراجعین می‌سازد.
+            </div>
+
+            <div class="related-box">
+                <p style="margin-bottom: 6px; font-weight: 800; color: #1e3a8a; font-size: 15px;">مطالعه سایر مقالات تخصصی:</p>
+                <a href="blog.html" style="display: block; color: #2563eb; font-weight: 700; text-decoration: none; font-size: 14px; margin-bottom: 6px;">← راهنمای انتخاب بهترین نرم‌افزار مدیریت کلینیک کاردرمانی و گفتاردرمانی</a>
+                <a href="article-accounting.html" style="display: block; color: #2563eb; font-weight: 700; text-decoration: none; font-size: 14px;">← روش هوشمند محاسبه سهم درمانگران و صدور فاکتور بیمه در کلینیک</a>
+            </div>
+
+            <div class="cta-banner">
+                <h3>بایگانی کلینیک خود را هوشمند و بی‌نیاز از کاغذ کنید</h3>
+                <p>برای دریافت نسخه آزمایشی (دمو) نرم‌افزار هیراد سافت و بررسی بخش پرونده الکترونیک کودکان با ما در ارتباط باشید.</p>
+                <a href="contact.html">دریافت نسخه دمو و مشاوره رایگان</a>
+            </div>
+        </article>
+    </main>
+
+    <div id="main-footer"></div>
+</body>
+</html>
