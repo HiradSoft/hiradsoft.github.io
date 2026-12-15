@@ -9,8 +9,21 @@
     <meta name="keywords" content="نرم افزار کاردرمانی, نرم افزار گفتاردرمانی, نرم افزار مدیریت کلینیک توانبخشی, برنامه نوبت دهی کلینیک, هیراد سافت">
     <meta name="robots" content="index, follow">
 
-    <link href="https://jsdelivr.net" rel="stylesheet" type="text/css" />
     <style>
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
         :root {
             --primary: #2563eb;
             --primary-dark: #1e3a8a;
@@ -55,12 +68,12 @@
         }
         .nav-btn:hover { background: var(--primary-dark); }
         .nav-links { display: flex; gap: 22px; align-items: center; }
-.nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; transition: 0.2s; }
-.nav-links a:hover, .nav-links a.active { color: var(--primary); }
-@media (max-width: 768px) {
-    nav { flex-wrap: wrap; gap: 12px; }
-    .nav-links { order: 3; width: 100%; justify-content: center; border-top: 1px solid var(--border); padding-top: 10px; }
-}
+        .nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; transition: 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        @media (max-width: 768px) {
+            nav { flex-wrap: wrap; gap: 12px; }
+            .nav-links { order: 3; width: 100%; justify-content: center; border-top: 1px solid var(--border); padding-top: 10px; }
+        }
 
         .hero {
             max-width: 1150px;
@@ -201,12 +214,10 @@
     <nav>
         <div class="brand">هیراد سافت <span>HiradSoft</span></div>
         <div class="nav-links">
-    <a href="index.html" class="active">صفحه اصلی</a>
-    <a href="features.html">امکانات</a>
-    <a href="survey.html">نظرسنجی</a>
-    <a href="contact.html">تماس با ما</a>
-</div>
-
+            <a href="index.html" class="active">صفحه اصلی</a>
+            <a href="features.html">امکانات</a>
+            <a href="contact.html">تماس با ما</a>
+        </div>
         <a href="#contact" class="nav-btn">دریافت نسخه دمو</a>
     </nav>
     <section class="hero">
@@ -231,64 +242,3 @@
             </div>
             <div class="app-frame">
                 <div class="app-dots">
-                    <span class="dot red"></span>
-                    <span class="dot yellow"></span>
-                    <span class="dot green"></span>
-                </div>
-                <img src="app-screen.png" alt="محیط گزارش‌گیری و داشبورد نرم‌افزار کلینیک هیراد سافت">
-            </div>
-        </div>
-    </section>
-    <section class="features">
-        <div class="container">
-            <div class="section-header">
-                <h2>تمام ابزارهای مورد نیاز کلینیک شما در یکجا</h2>
-                <p>طراحی‌شده بر اساس نیازهای واقعی مراکز کاردرمانی و گفتاردرمانی</p>
-            </div>
-            <div class="grid">
-                <div class="card">
-                    <div class="icon-box">۱</div>
-                    <h3>پرونده جامع کودکان و مراجعین</h3>
-                    <p>ثبت مشخصات کامل کودک، سوابق ارزیابی، روند جلسات درمانی و دسترسی فوری به تاریخچه مراجعات.</p>
-                </div>
-                <div class="card">
-                    <div class="icon-box">۲</div>
-                    <h3>نوبت‌دهی و تقویم درمانگران</h3>
-                    <p>برنامه‌ریزی دقیق جلسات کاردرمانی و گفتاردرمانی برای هر درمانگر با جلوگیری هوشمند از تداخل نوبت‌ها.</p>
-                </div>
-                <div class="card">
-                    <div class="icon-box">۳</div>
-                    <h3>صدور گواهی درمان و فاکتور</h3>
-                    <p>ثبت گزارش هر جلسه و صدور فوری گواهی درمان و فاکتور رسمی جهت ارائه مراجعین به بیمه‌های تکمیلی.</p>
-                </div>
-                <div class="card">
-                    <div class="icon-box">۴</div>
-                    <h3>گزارش‌های مالی و خروجی اکسل</h3>
-                    <p>محاسبه دقیق درآمد کلینیک، فهرست بدهکاران، هزینه‌های جاری و خروجی مستقیم به فرمت Excel و PDF.</p>
-                </div>
-                <div class="card">
-                    <div class="icon-box">۵</div>
-                    <h3>محاسبه حقوق و سهم درمانگران</h3>
-                    <p>محاسبه خودکار سهم هر درمانگر بر اساس تعداد جلسات انجام‌شده و مدیریت حقوق پرسنل کلینیک.</p>
-                </div>
-                <div class="card">
-                    <div class="icon-box">۶</div>
-                    <h3>امنیت اطلاعات و پشتیبان‌گیری</h3>
-                    <p>تعیین سطح دسترسی کاربران، ثبت گزارش فعالیت‌ها و پشتیبان‌گیری مطمئن روی سیستم خود کلینیک.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section class="cta-section" id="contact">
-        <h2>آماده هوشمندسازی کلینیک خود هستید؟</h2>
-        <p>برای دریافت نسخه آزمایشی، مشاوره استقرار نرم‌افزار یا سفارش نرم‌افزارهای اختصاصی با گروه هیراد سافت در ارتباط باشید.</p>
-        <div class="contact-pills">
-            <span class="pill">تماس و واتساپ: 09124205641</span>
-            <span class="pill">تلگرام: @HiradSoft</span>
-        </div>
-    </section>
-    <footer>
-        تمامی حقوق مادی و معنوی این نرم‌افزار متعلق به گروه نرم‌افزاری هیراد سافت (HiradSoft) است.
-    </footer>
-</body>
-</html>
