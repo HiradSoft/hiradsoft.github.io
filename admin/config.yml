@@ -3,6 +3,7 @@ backend:
   repo: HiradSoft/hiradsoft.github.io
   branch: main
   base_url: https://hiradsoft.pages.dev
+  auth_endpoint: api/auth
 
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
@@ -22,3 +23,4 @@ collections:
       - { label: "تصویر شاخص مقاله", name: "image", widget: "image", required: false }
       - { label: "متن جایگزین تصویر (Alt برای سئو)", name: "image_alt", widget: "string", required: false }
       - { label: "متن کامل مقاله", name: "body", widget: "markdown" }
+
