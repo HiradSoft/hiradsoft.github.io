@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>راهنمای انتخاب بهترین نرم‌افزار مدیریت کلینیک کاردرمانی و گفتاردرمانی | هیراد سافت</title>
+    <meta name="description" content="بررسی مهم‌ترین معیارهای انتخاب نرم‌افزار مدیریت کلینیک کاردرمانی و گفتاردرمانی؛ مقایسه سیستم‌های آنلاین و آفلاین، نوبت‌دهی هوشمند و محاسبه سهم درمانگران.">
+    <meta name="keywords" content="انتخاب نرم افزار کلینیک کاردرمانی, بهترین برنامه مدیریت کلینیک گفتاردرمانی, نرم افزار حسابداری کلینیک توانبخشی">
+    <link rel="icon" href="data:,">
+    <style>
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e3a8a;
+            --accent: #0ea5e9;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.9;
+        }
+        nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .brand { font-size: 20px; font-weight: 800; color: var(--primary-dark); display: flex; align-items: center; gap: 8px; }
+        .brand span { background: var(--primary); color: #fff; padding: 2px 10px; border-radius: 6px; font-size: 13px; }
+        .nav-links { display: flex; gap: 22px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; transition: 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        .nav-btn {
+            background: var(--primary);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .nav-btn:hover { background: var(--primary-dark); }
+        .article-container {
+            max-width: 860px;
+            margin: 45px auto 70px;
+            padding: 0 20px;
+        }
+        .article-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px 36px;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05);
+        }
+        .article-meta {
+            display: inline-block;
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        .article-box h1 {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--primary-dark);
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        .article-img {
+            width: 100%;
+            max-height: 360px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 28px;
+            border: 1px solid var(--border);
+        }
+        .article-box h2 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin: 28px 0 12px;
+        }
+        .article-box p {
+            font-size: 15px;
+            color: var(--muted);
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+        .article-box ul {
+            margin: 12px 0 22px 0;
+            padding-right: 22px;
+            color: var(--text);
+            font-size: 15px;
+        }
+        .article-box li { margin-bottom: 8px; }
+        .highlight-tip {
+            background: #f0f9ff;
+            border-right: 4px solid var(--primary);
+            padding: 18px 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            font-size: 14px;
+            color: var(--text);
+        }
+        .cta-banner {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: #fff;
+            padding: 32px 24px;
+            border-radius: 16px;
+            text-align: center;
+            margin-top: 35px;
+        }
+        .cta-banner h3 { font-size: 20px; margin-bottom: 10px; }
+        .cta-banner p { color: rgba(255,255,255,0.9); text-align: center; margin-bottom: 18px; }
+        .cta-banner a {
+            display: inline-block;
+            background: #fff;
+            color: var(--primary-dark);
+            padding: 10px 26px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 15px;
+        }
+        footer { text-align: center; padding: 25px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); background: #fff; }
+        @media (max-width: 768px) {
+            nav { flex-wrap: wrap; gap: 12px; }
+            .nav-links { order: 3; width: 100%; justify-content: center; border-top: 1px solid var(--border); padding-top: 10px; }
+            .article-box { padding: 25px 20px; }
+            .article-box h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="brand">هیراد سافت <span>HiradSoft</span></div>
+        <div class="nav-links">
+            <a href="index.html">صفحه اصلی</a>
+            <a href="features.html">امکانات</a>
+            <a href="faq.html">سوالات متداول</a>
+            <a href="blog.html" class="active">راهنما و مقالات</a>
+            <a href="contact.html">تماس با ما</a>
+        </div>
+        <a href="contact.html" class="nav-btn">دریافت نسخه دمو</a>
+    </nav>
+
+    <main class="article-container">
+        <article class="article-box">
+            <span class="article-meta">راهنمای مدیریت مراکز توانبخشی</span>
+            <h1>راهنمای انتخاب بهترین نرم‌افزار مدیریت کلینیک کاردرمانی و گفتاردرمانی</h1>
+            
+            <img src="i3.jpg" alt="مدیریت کلینیک کاردرمانی و گفتاردرمانی کودکان" class="article-img">
+
+            <p>مدیریت یک مرکز توانبخشی، کاردرمانی یا گفتاردرمانی تفاوت‌های اساسی با مطب‌های عمومی پزشکی دارد. در کلینیک‌های توانبخشی، مراجعین معمولاً دوره‌های درمانی چندماهه دارند، با چندین درمانگر مختلف در ارتباط هستند و تسویه‌حساب‌های مالی به صورت جلسه‌ای یا پکیجی انجام می‌شود. استفاده از دفاتر کاغذی یا نرم‌افزارهای عمومی حسابداری در این مراکز، به مرور زمان باعث تداخل نوبت‌ها و خطا در محاسبات پایان ماه می‌شود.</p>
+
+            <h2>۱. اهمیت آفلاین بودن نرم‌افزار در پذیرش کلینیک</h2>
+            <p>یکی از بزرگ‌ترین چالش‌های سیستم‌های تحت وب، وابستگی کامل به سرعت و پایداری اینترنت است. در ساعات شلوغ پذیرش کلینیک، قطعی اینترنت نباید باعث توقف نوبت‌دهی یا صدور قبض شود. یک نرم‌افزار استاندارد باید به صورت محلی (آفلاین) روی سیستم کلینیک نصب شود تا با بالاترین سرعت و بدون نیاز به اینترنت کار کند و امنیت پرونده‌های پزشکی مراجعین در داخل خود مرکز حفظ شود.</p>
+
+            <h2>۲. نوبت‌دهی هوشمند و مدیریت تقویم درمانگران</h2>
+            <p>در مراکز کاردرمانی و گفتاردرمانی، هر درمانگر برنامه کاری و اتاق مخصوص به خود را دارد. نرم‌افزار کلینیک باید امکانات زیر را در اختیار منشی قرار دهد:</p>
+            <ul>
+                <li>نمایش جدول زمان‌بندی روزانه و هفتگی هر درمانگر به صورت مجزا</li>
+                <li>جلوگیری خودکار از ثبت دو نوبت هم‌زمان برای یک درمانگر یا یک اتاق</li>
+                <li>امکان ثبت نوبت‌های ثابت هفتگی برای کودکانی که جلسات منظم دارند</li>
+                <li>ثبت وضعیت حضور، غیبت موجه یا کنسلی جلسات با یک کلیک</li>
+            </ul>
+
+            <h2>۳. محاسبه خودکار سهم درمانگران و امور بیمه</h2>
+            <p>محاسبه پورسانت و سهم هر درمانگر در پایان ماه، یکی از زمان‌برترین کارهای مدیران کلینیک است؛ به‌ویژه زمانی که درصد همکاری درمانگران متفاوت باشد. نرم‌افزار تخصصی باید به صورت خودکار بر اساس تعداد جلسات انجام‌شده، سهم کلینیک و سهم درمانگر را تفکیک کند. همچنین قابلیت صدور فوری گواهی درمان و فاکتور رسمی جهت ارائه والدین به بیمه‌های تکمیلی یک ضرورت است.</p>
+
+            <div class="highlight-tip">
+                <strong>نکته کلیدی برای مدیران مراکز:</strong> پیش از انتخاب نهایی هر نرم‌افزار، حتماً نسخه آزمایشی (دمو) آن را در محیط واقعی پذیرش کلینیک تست کنید تا مطمئن شوید کار کردن با آن برای منشی و درمانگران ساده و روان است.
+            </div>
+
+            <h2>جمع‌بندی</h2>
+            <p>نرم‌افزار مدیریت کلینیک هیراد سافت دقیقاً بر اساس همین نیازهای واقعی مراکز کاردرمانی و گفتاردرمانی طراحی شده است تا نظم اداری، دقت مالی و سرعت پاسخگویی به مراجعین را در کلینیک شما تضمین کند.</p>
+
+            <div class="cta-banner">
+                <h3>نرم‌افزار هیراد سافت را رایگان تست کنید</h3>
+                <p>برای دریافت فایل نصب نسخه آزمایشی (دمو) و مشاوره استقرار نرم‌افزار در کلینیک خود، همین حالا با ما در ارتباط باشید.</p>
+                <a href="contact.html">درخواست نسخه دمو و مشاوره</a>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        تمامی حقوق مادی و معنوی این نرم‌افزار متعلق به گروه نرم‌افزاری هیراد سافت (HiradSoft) است.
+    </footer>
+</body>
+</html>
