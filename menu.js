@@ -275,5 +275,5 @@ document.addEventListener("DOMContentLoaded", async function () {
         gtag('config', 'G-EDMZ0JR4W6');
     }
 
-
+});
  });
