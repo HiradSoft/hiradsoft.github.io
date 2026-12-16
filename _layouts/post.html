@@ -123,7 +123,7 @@
             font-size: 15px;
         }
         .article-box li { margin-bottom: 8px; }
-        .highlight-tip, blockquote {
+        .highlight-tip {
             background: #f0f9ff;
             border-right: 4px solid var(--primary);
             padding: 18px 20px;
@@ -132,20 +132,13 @@
             font-size: 14px;
             color: var(--text);
         }
-        .related-box {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            padding: 18px 22px;
-            border-radius: 12px;
-            margin-top: 28px;
-        }
         .cta-banner {
             background: linear-gradient(135deg, var(--primary-dark), var(--primary));
             color: #fff;
             padding: 32px 24px;
             border-radius: 16px;
             text-align: center;
-            margin-top: 30px;
+            margin-top: 35px;
         }
         .cta-banner h3 { font-size: 20px; margin-bottom: 10px; }
         .cta-banner p { color: rgba(255,255,255,0.9); text-align: center; margin-bottom: 18px; }
@@ -173,11 +166,13 @@
 
     <main class="article-container">
         <article class="article-box">
+            {% if page.category %}
             <span class="article-meta">{{ page.category }}</span>
+            {% endif %}
             <h1>{{ page.title }}</h1>
             
             {% if page.image %}
-            <img src="{{ page.image }}" alt="{{ page.image_alt | default: page.title }}" class="article-img">
+            <img src="{{ page.image }}" alt="{{ page.title }}" class="article-img">
             {% endif %}
 
             {{ content }}
@@ -185,9 +180,9 @@
             <div id="related-articles"></div>
 
             <div class="cta-banner">
-                <h3>بایگانی کلینیک خود را هوشمند و بی‌نیاز از کاغذ کنید</h3>
-                <p>برای دریافت نسخه آزمایشی (دمو) نرم‌افزار هیراد سافت و بررسی بخش پرونده الکترونیک کودکان با ما در ارتباط باشید.</p>
-                <a href="/contact.html">دریافت نسخه دمو و مشاوره رایگان</a>
+                <h3>مدیریت کلینیک خود را هوشمند و بی‌دردسر کنید</h3>
+                <p>نسخه آزمایشی نرم‌افزار هیراد سافت را دریافت کنید و امکانات تخصصی مراکز توانبخشی را از نزدیک ببینید.</p>
+                <a href="/contact.html">دریافت نسخه دمو و مشاوره</a>
             </div>
         </article>
     </main>
