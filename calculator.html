@@ -119,7 +119,7 @@
                         <input type="number" id="sessionCount" min="1" placeholder="مثلاً: 45">
                     </div>
                     <div class="form-group">
-                        <label for="sessionFee">تعرفه هر جلسه (تومان)</label>
+                        <label for="sessionFee">تعرفه هر جلسه (ریال)</label>
                         <input type="number" id="sessionFee" min="1000" step="1000" placeholder="مثلاً: 450000">
                     </div>
                     <div class="form-group">
@@ -129,7 +129,7 @@
                     <div class="form-group">
                         <label for="taxPercent">درصد مالیات (اختیاری)</label>
                         <input type="number" id="taxPercent" min="0" max="100" value="0">
-                        <span class="tax-note">اگر دستمزد درمانگر مشمول مالیات نمی‌شود، این عدد را دست نزنید (روی 0 بماند).</span>
+                        <span class="tax-note">اگر حق الزحمه درمانگر مشمول مالیات نمی‌شود، این گزینه را تغییر ندهید (روی 0 بماند).</span>
                     </div>
                 </div>
                 <div class="btn-row">
@@ -165,10 +165,10 @@
                     </table>
                 </div>
                 <div class="summary-cards">
-                    <div class="sum-item"><span>جمع کل درآمد جلسات:</span><strong id="totalRevenue">۰ تومان</strong></div>
-                    <div class="sum-item"><span>جمع کل سهم کلینیک:</span><strong id="totalClinicShare">۰ تومان</strong></div>
-                    <div class="sum-item"><span>جمع مالیات کسر شده:</span><strong id="totalTax">۰ تومان</strong></div>
-                    <div class="sum-item"><span>جمع خالص پرداختی به درمانگران:</span><strong id="totalNetPay" style="color: var(--success);">۰ تومان</strong></div>
+                    <div class="sum-item"><span>جمع کل درآمد جلسات:</span><strong id="totalRevenue">۰ ریال</strong></div>
+                    <div class="sum-item"><span>جمع کل سهم کلینیک:</span><strong id="totalClinicShare">۰ ریال</strong></div>
+                    <div class="sum-item"><span>جمع مالیات کسر شده:</span><strong id="totalTax">۰ ریال</strong></div>
+                    <div class="sum-item"><span>جمع خالص پرداختی به درمانگران:</span><strong id="totalNetPay" style="color: var(--success);">۰ ریال</strong></div>
                 </div>
                 <div class="signature-area">
                     <div class="signature-box">
@@ -191,7 +191,7 @@
     <div id="main-footer"></div>
     <script>
         let records = [];
-        function formatNum(num) { return Math.round(num).toLocaleString('fa-IR') + ' تومان'; }
+        function formatNum(num) { return Math.round(num).toLocaleString('fa-IR') + ' ریال'; }
         function updateHeader() {
             const clinic = document.getElementById('clinicName').value.trim();
             const manager = document.getElementById('managerName').value.trim();
@@ -245,7 +245,7 @@
                     '<td>' + formatNum(item.grossRevenue) + '</td>' +
                     '<td>' + formatNum(item.clinicShare) + '</td>' +
                     '<td>' + formatNum(item.therapistGross) + '</td>' +
-                    '<td>' + (item.taxPct > 0 ? formatNum(item.taxAmount) + ' (' + item.taxPct.toLocaleString('fa-IR') + '%)' : '۰ تومان') + '</td>' +
+                    '<td>' + (item.taxPct > 0 ? formatNum(item.taxAmount) + ' (' + item.taxPct.toLocaleString('fa-IR') + '%)' : '۰ ریال') + '</td>' +
                     '<td><span class="badge-net">' + formatNum(item.therapistNet) + '</span></td>' +
                     '<td class="no-print"><button class="btn-del" onclick="removeRecord(' + index + ')">حذف</button></td>';
                 tbody.appendChild(tr);
