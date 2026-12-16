@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صدور آنلاین گواهی درمان و فاکتور بیمه تکمیلی کلینیک توانبخشی | هیراد سافت</title>
+    <meta name="description" content="فرم‌ساز رایگان صدور گواهی جلسات کاردرمانی و گفتاردرمانی جهت ارائه به بیمه‌های تکمیلی با محاسبه خودکار مبلغ کل به ریال و کادر مهر و امضای مدیر کلینیک.">
+    <link rel="icon" href="data:,">
+    <style>
+        @font-face { font-family: 'Vazirmatn'; src: url('Vazirmatn-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+        @font-face { font-family: 'Vazirmatn'; src: url('Vazirmatn-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+        :root { --primary: #2563eb; --primary-dark: #1e3a8a; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #e2e8f0; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Vazirmatn', Tahoma, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.9; }
+        nav { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .brand { font-size: 20px; font-weight: 800; color: var(--primary-dark); display: flex; align-items: center; gap: 8px; }
+        .brand span { background: var(--primary); color: #fff; padding: 2px 10px; border-radius: 6px; font-size: 13px; }
+        .nav-links { display: flex; gap: 22px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; transition: 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        .nav-btn { background: var(--primary); color: #fff; padding: 8px 20px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600; }
+        .container { max-width: 920px; margin: 40px auto 70px; padding: 0 20px; }
+        .header-box { text-align: center; margin-bottom: 30px; }
+        .header-box h1 { font-size: 25px; font-weight: 900; color: var(--primary-dark); margin-bottom: 8px; }
+        .header-box p { color: var(--muted); font-size: 15px; max-width: 680px; margin: 0 auto; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05); margin-bottom: 28px; }
+        .sec-title { font-size: 15px; font-weight: 800; color: var(--primary-dark); margin-bottom: 14px; border-right: 4px solid var(--primary); padding-right: 10px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 22px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+        .form-group input, .form-group select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 14px; background: #fff; outline: none; }
+        .form-group input:focus, .form-group select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+        .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn-primary { background: var(--primary); color: #fff; border: none; padding: 12px 26px; border-radius: 10px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-sec { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); padding: 12px 20px; border-radius: 10px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+        .cert-sheet { border: 2px solid #cbd5e1; border-radius: 14px; padding: 38px 34px; background: #fff; }
+        .cert-clinic-header { text-align: center; border-bottom: 2px solid var(--primary-dark); padding-bottom: 16px; margin-bottom: 24px; }
+        .cert-clinic-header h2 { font-size: 21px; color: var(--primary-dark); font-weight: 900; }
+        .cert-recipient { font-size: 16px; font-weight: 800; color: var(--text); margin-bottom: 20px; }
+        .cert-paragraph { font-size: 15px; text-align: justify; line-height: 2.3; color: var(--text); margin-bottom: 16px; }
+        .cert-paragraph strong { color: var(--primary-dark); padding: 0 3px; }
+        .cert-sign-row { display: flex; justify-content: flex-end; margin-top: 45px; padding-left: 20px; }
+        .cert-sign-box { text-align: center; min-width: 240px; }
+        .cert-sign-box p { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+        .cert-sign-box span { display: block; font-size: 13px; color: var(--muted); margin-bottom: 40px; }
+        .sign-line { border-bottom: 1px dashed #94a3b8; width: 100%; }
+        .print-promo { display: none; }
+        .cta-banner { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; padding: 28px 24px; border-radius: 18px; text-align: center; margin-top: 30px; }
+        .cta-banner h3 { font-size: 19px; margin-bottom: 8px; }
+        .cta-banner p { color: rgba(255,255,255,0.92); font-size: 14px; margin-bottom: 16px; }
+        .cta-banner a { display: inline-block; background: #fff; color: var(--primary-dark); padding: 10px 24px; border-radius: 10px; text-decoration: none; font-weight: 800; font-size: 14px; }
+        @media print {
+            nav, .form-area, .header-box, .cta-banner, #main-footer { display: none !important; }
+            body { background: #fff; }
+            .container { margin: 0; padding: 0; max-width: 100%; }
+            .card { box-shadow: none; border: none; padding: 0; margin: 0; }
+            .cert-sheet { border: 2px solid #000; padding: 34px 30px; }
+            .print-promo { display: block; margin-top: 35px; background: #e0f2fe; border: 1.5px solid #0284c7; border-radius: 10px; padding: 10px 14px; text-align: center; font-size: 12px; color: #0f172a; }
+        }
+    </style>
+</head>
+<body>
+    <div id="main-menu"></div>
+    <script src="menu.js"></script>
+    <main class="container">
+        <div class="header-box">
+            <h1>تولیدکننده رایگان گواهی درمان و فاکتور بیمه تکمیلی</h1>
+            <p>اطلاعات کودک و جلسات درمانی را وارد کنید تا مبلغ کل به ریال به‌طور خودکار محاسبه و برگه گواهی رسمی آماده چاپ شود.</p>
+        </div>
+
+        <div class="card form-area">
+            <div class="sec-title">مشخصات گواهی درمان</div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>نام کلینیک / مرکز توانبخشی</label>
+                    <input type="text" id="inClinic" oninput="updateLetter()" placeholder="مثلاً: کلینیک جامع توانبخشی مهر">
+                </div>
+                <div class="form-group">
+                    <label>نام گیرنده نامه (بیمه یا سازمان)</label>
+                    <input type="text" id="inRecipient" oninput="updateLetter()" placeholder="مثلاً: امور بیمه تکمیلی دانا">
+                </div>
+                <div class="form-group">
+                    <label>نام و نام خانوادگی کودک</label>
+                    <input type="text" id="inPatient" oninput="updateLetter()" placeholder="مثلاً: آرتین محمدی">
+                </div>
+                <div class="form-group">
+                    <label>کد ملی کودک</label>
+                    <input type="text" id="inNationalId" oninput="updateLetter()" placeholder="مثلاً: 0023456789">
+                </div>
+                <div class="form-group">
+                    <label>تشخیص بیماری</label>
+                    <input type="text" id="inDiagnosis" oninput="updateLetter()" placeholder="مثلاً: تاخیر گفتار و زبان">
+                </div>
+                <div class="form-group">
+                    <label>نوع خدمات توانبخشی</label>
+                    <select id="inService" onchange="updateLetter()">
+                        <option value="کاردرمانی و گفتاردرمانی">کاردرمانی و گفتاردرمانی</option>
+                        <option value="کاردرمانی">کاردرمانی</option>
+                        <option value="گفتاردرمانی">گفتاردرمانی</option>
+                        <option value="کاردرمانی جسمی و ذهنی">کاردرمانی جسمی و ذهنی</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>از تاریخ (شمسی)</label>
+                    <input type="text" id="inFromDate" oninput="updateLetter()" placeholder="مثلاً: 1405/08/01">
+                </div>
+                <div class="form-group">
+                    <label>تا تاریخ (شمسی)</label>
+                    <input type="text" id="inToDate" oninput="updateLetter()" placeholder="مثلاً: 1405/09/25">
+                </div>
+                <div class="form-group">
+                    <label>تعداد جلسات توانبخشی</label>
+                    <input type="number" id="inSessions" min="1" oninput="updateLetter()" placeholder="مثلاً: 12">
+                </div>
+                <div class="form-group">
+                    <label>هزینه هر جلسه (به ریال)</label>
+                    <input type="number" id="inFee" min="0" step="10000" oninput="updateLetter()" placeholder="مثلاً: 4500000">
+                </div>
+                <div class="form-group">
+                    <label>نام مدیر کلینیک (اختیاری)</label>
+                    <input type="text" id="inManager" oninput="updateLetter()" placeholder="مثلاً: دکتر علی رضایی">
+                </div>
+            </div>
+            <div class="btn-row">
+                <button type="button" class="btn-primary" onclick="window.print()">چاپ گواهی بیمه (PDF)</button>
+                <button type="button" class="btn-sec" onclick="resetForm()">پاک کردن فرم</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="cert-sheet">
+                <div class="cert-clinic-header">
+                    <h2 id="outClinic">مرکز جامع توانبخشی</h2>
+                </div>
+
+                <div class="cert-recipient">
+                    به : <span id="outRecipient">........................................</span>
+                </div>
+
+                <p class="cert-paragraph">
+                    بدین‌وسیله گواهی می‌شود کودک <strong id="outPatient">....................</strong> با کد ملی <strong id="outNationalId">....................</strong> با تشخیص بیماری <strong id="outDiagnosis">....................</strong> از تاریخ : <strong id="outFromDate">............</strong> تا تاریخ <strong id="outToDate">............</strong> به این مرکز مراجعه و تحت درمان‌های تخصصی توانبخشی (<strong id="outService">کاردرمانی و گفتاردرمانی</strong>) قرار گرفته‌اند.
+                </p>
+
+                <p class="cert-paragraph">
+                    تعداد جلسات توانبخشی <strong id="outSessions">....</strong> مورد بوده و هزینه هر جلسه به مبلغ <strong id="outFee">............</strong> ریال بوده است. جمع مبلغ دریافتی در بازه زمانی یاد شده مبلغ <strong id="outTotal">............</strong> ریال می‌باشد.
+                </p>
+
+                <p class="cert-paragraph">
+                    این گواهی بنا به درخواست خانواده محترم صادر گردیده است.
+                </p>
+
+                <div class="cert-sign-row">
+                    <div class="cert-sign-box">
+                        <p>امضاء و مهر مدیر کلینیک</p>
+                        <span id="outManagerDate"></span>
+                        <div class="sign-line"></div>
+                    </div>
+                </div>
+
+                <div class="print-promo" style="display: block; margin-top: 35px; background: #eff6ff; border: 1.5px solid #2563eb; border-radius: 12px; padding: 14px 18px; text-align: center; font-size: 13px; color: #0f172a;">
+                    <strong style="color: #1e3a8a; font-size: 14px;">دیگر نیازی به تایپ دستی مشخصات مراجعین و محاسبه تعداد جلسات نیست!</strong><br>
+                    در نرم‌افزار مدیریت کلینیک <strong>هیراد سافت (hiradsoft.github.io)</strong>، تمام سوابق پذیرش و مبالغ پرداختی کودک با یک کلیک به صورت خودکار در قالب گواهی بیمه چاپ می‌شوند.
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-banner">
+            <h3>در نرم‌افزار هیراد سافت، گواهی بیمه در ۱ ثانیه صادر می‌شود!</h3>
+            <p>بدون نیاز به ورود دستی اطلاعات؛ با انتخاب پرونده کودک در نرم‌افزار هیراد سافت، تعداد جلسات و مبلغ پرداختی به صورت خودکار محاسبه و چاپ می‌شود.</p>
+            <a href="contact.html">دریافت نسخه دمو نرم‌افزار هیراد سافت</a>
+        </div>
+    </main>
+    <div id="main-footer"></div>
+    <script>
+        function updateLetter() {
+            const clinic = document.getElementById('inClinic').value.trim();
+            const recipient = document.getElementById('inRecipient').value.trim();
+            const patient = document.getElementById('inPatient').value.trim();
+            const nationalId = document.getElementById('inNationalId').value.trim();
+            const diagnosis = document.getElementById('inDiagnosis').value.trim();
+            const service = document.getElementById('inService').value;
+            const fromDate = document.getElementById('inFromDate').value.trim();
+            const toDate = document.getElementById('inToDate').value.trim();
+            const sessions = parseFloat(document.getElementById('inSessions').value) || 0;
+            const fee = parseFloat(document.getElementById('inFee').value) || 0;
+            const manager = document.getElementById('inManager').value.trim();
+            const today = new Date().toLocaleDateString('fa-IR');
+
+            document.getElementById('outClinic').innerText = clinic || 'مرکز جامع توانبخشی';
+            document.getElementById('outRecipient').innerText = recipient || '........................................';
+            document.getElementById('outPatient').innerText = patient || '....................';
+            document.getElementById('outNationalId').innerText = nationalId || '....................';
+            document.getElementById('outDiagnosis').innerText = diagnosis || '....................';
+            document.getElementById('outService').innerText = service;
+            document.getElementById('outFromDate').innerText = fromDate || '............';
+            document.getElementById('outToDate').innerText = toDate || '............';
+
+            document.getElementById('outSessions').innerText = sessions > 0 ? sessions.toLocaleString('fa-IR') : '....';
+            document.getElementById('outFee').innerText = fee > 0 ? Math.round(fee).toLocaleString('fa-IR') : '............';
+
+            const total = sessions * fee;
+            document.getElementById('outTotal').innerText = total > 0 ? Math.round(total).toLocaleString('fa-IR') : '............';
+
+            document.getElementById('outManagerDate').innerText = (manager ? manager + ' — ' : '') + 'تاریخ: ' + today;
+        }
+
+        function resetForm() {
+            document.querySelectorAll('.form-area input').forEach(el => el.value = '');
+            updateLetter();
+        }
+
+        updateLetter();
+    </script>
+</body>
+</html>
