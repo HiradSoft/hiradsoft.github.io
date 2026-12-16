@@ -1,6 +1,4 @@
-if (window.location.hostname.endsWith("github.io")) {
-  window.location.replace("https://hiradsoft.pages.dev" + window.location.pathname + window.location.search);
-}
+
 
 document.addEventListener("DOMContentLoaded", async function () {
     const currentPath = window.location.pathname;
