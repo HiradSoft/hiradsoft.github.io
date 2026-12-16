@@ -217,8 +217,8 @@ document.addEventListener("DOMContentLoaded", async function () {
         const floatStyle = document.createElement("style");
     floatStyle.innerHTML = `
         .hs-float-wrap { position: fixed; bottom: 22px; left: 22px; z-index: 9999; font-family: 'Vazirmatn', Tahoma, sans-serif; direction: rtl; }
-        .hs-float-btn { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; border: none; padding: 12px 20px; border-radius: 50px; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 25px rgba(37, 99, 235, 0.35); display: flex; align-items: center; gap: 8px; transition: 0.2s; }
-        .hs-float-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(37, 99, 235, 0.45); }
+        .hs-float-btn { background: linear-gradient(135deg, #b91c1c, #ef4444); color: #fff; border: none; padding: 12px 20px; border-radius: 50px; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 25px rgba(239, 68, 68, 0.38); display: flex; align-items: center; gap: 8px; transition: 0.2s; }
+        .hs-float-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(239, 68, 68, 0.5); }
         .hs-float-menu { display: none; flex-direction: column; gap: 8px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 12px; margin-bottom: 12px; box-shadow: 0 12px 30px rgba(0,0,0,0.12); min-width: 215px; }
         .hs-float-menu.open { display: flex; }
         .hs-float-item { display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: #0f172a; font-size: 13px; font-weight: 700; padding: 9px 12px; border-radius: 10px; background: #f8fafc; transition: 0.2s; }
