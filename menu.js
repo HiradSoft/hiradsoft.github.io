@@ -139,6 +139,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             { title: "امکانات", url: "/features.html" },
             { title: "سوالات متداول", url: "/faq.html" },
             { title: "راهنما و مقالات", url: "/articles.html" },
+             { title: "محاسبه‌گر حق الزحمه درمانگر", url: "/calculator.html" },
             { title: "تماس با ما", url: "/contact.html" }
         ];
 
