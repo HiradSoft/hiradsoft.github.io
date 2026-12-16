@@ -236,7 +236,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         <div class="hs-float-menu" id="hsFloatMenu">
             <a href="https://ble.ir" target="_blank" rel="noopener" class="hs-float-item">
                 <span>پیام در پیام‌رسان بله</span>
-                <span class="hs-badge-bale">@Hiradsoft</span>
+                <span class="hs-badge-bale">https://web.bale.ai/chat?uid=5645568359</span>
             </a>
             <a href="https://wa.me" target="_blank" rel="noopener" class="hs-float-item">
                 <span>گفتگو در واتساپ</span>
