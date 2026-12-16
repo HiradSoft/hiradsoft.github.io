@@ -234,7 +234,8 @@ document.addEventListener("DOMContentLoaded", async function () {
     floatWrap.className = "hs-float-wrap";
     floatWrap.innerHTML = `
         <div class="hs-float-menu" id="hsFloatMenu">
-           <a href="https://web.bale.ai/chat?uid=5645568359" target="_blank" rel="noopener" class="hs-float-item">
+         <a href="https://ble.ir" target="_blank" rel="noopener" class="hs-float-item">
+
                 <span>پیام در پیام‌رسان بله</span>
                  <span class="hs-badge-bale">@Hiradsoft</span>
             </a>
