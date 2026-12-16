@@ -256,6 +256,15 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     document.getElementById("hsFloatToggle").addEventListener("click", function() {
         document.getElementById("hsFloatMenu").classList.toggle("open");
-    });
 
-});
+            // ۸. کد آمارگیر اختصاصی گوگل آنالیتیکس (فقط قابل مشاهده برای مدیر)
+    const gaScript = document.createElement("script");
+    gaScript.async = true;
+ gaScript.src = "https://www.googletagmanager.com" + "/gtag/js?id=G-EDMZ0JR4W6";
+    document.head.appendChild(gaScript);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EDMZ0JR4W6');
+
+ });
