@@ -214,4 +214,47 @@ document.addEventListener("DOMContentLoaded", async function () {
             </footer>
         `;
     }
+        const floatStyle = document.createElement("style");
+    floatStyle.innerHTML = `
+        .hs-float-wrap { position: fixed; bottom: 22px; left: 22px; z-index: 9999; font-family: 'Vazirmatn', Tahoma, sans-serif; direction: rtl; }
+        .hs-float-btn { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; border: none; padding: 12px 20px; border-radius: 50px; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 25px rgba(37, 99, 235, 0.35); display: flex; align-items: center; gap: 8px; transition: 0.2s; }
+        .hs-float-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(37, 99, 235, 0.45); }
+        .hs-float-menu { display: none; flex-direction: column; gap: 8px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 12px; margin-bottom: 12px; box-shadow: 0 12px 30px rgba(0,0,0,0.12); min-width: 215px; }
+        .hs-float-menu.open { display: flex; }
+        .hs-float-item { display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: #0f172a; font-size: 13px; font-weight: 700; padding: 9px 12px; border-radius: 10px; background: #f8fafc; transition: 0.2s; }
+        .hs-float-item:hover { background: #eff6ff; color: #2563eb; }
+        .hs-badge-bale { background: #00b894; color: #fff; padding: 2px 7px; border-radius: 6px; font-size: 11px; }
+        .hs-badge-wa { background: #25d366; color: #fff; padding: 2px 7px; border-radius: 6px; font-size: 11px; }
+        .hs-badge-tel { background: #2563eb; color: #fff; padding: 2px 7px; border-radius: 6px; font-size: 11px; }
+        @media print { .hs-float-wrap { display: none !important; } }
+    `;
+    document.head.appendChild(floatStyle);
+
+    const floatWrap = document.createElement("div");
+    floatWrap.className = "hs-float-wrap";
+    floatWrap.innerHTML = `
+        <div class="hs-float-menu" id="hsFloatMenu">
+            <a href="https://ble.ir" target="_blank" rel="noopener" class="hs-float-item">
+                <span>پیام در پیام‌رسان بله</span>
+                <span class="hs-badge-bale">@Hiradsoft</span>
+            </a>
+            <a href="https://wa.me" target="_blank" rel="noopener" class="hs-float-item">
+                <span>گفتگو در واتساپ</span>
+                <span class="hs-badge-wa">واتساپ</span>
+            </a>
+            <a href="tel:09124205641" class="hs-float-item">
+                <span>تماس تلفنی مستقیم</span>
+                <span class="hs-badge-tel">۰۹۱۲۴۲۰۵۶۴۱</span>
+            </a>
+        </div>
+        <button type="button" class="hs-float-btn" id="hsFloatToggle">
+            <span>💬 مشاوره و دریافت دمو</span>
+        </button>
+    `;
+    document.body.appendChild(floatWrap);
+
+    document.getElementById("hsFloatToggle").addEventListener("click", function() {
+        document.getElementById("hsFloatMenu").classList.toggle("open");
+    });
+
 });
