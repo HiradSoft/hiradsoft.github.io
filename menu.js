@@ -257,14 +257,23 @@ document.addEventListener("DOMContentLoaded", async function () {
     document.getElementById("hsFloatToggle").addEventListener("click", function() {
         document.getElementById("hsFloatMenu").classList.toggle("open");
 
-            // ۸. کد آمارگیر اختصاصی گوگل آنالیتیکس (فقط قابل مشاهده برای مدیر)
-    const gaScript = document.createElement("script");
-    gaScript.async = true;
- gaScript.src = "https://www.googletagmanager.com" + "/gtag/js?id=G-EDMZ0JR4W6";
-    document.head.appendChild(gaScript);
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-EDMZ0JR4W6');
+            // ۸. کد آمارگیر اختصاصی گوگل آنالیتیکس (با حذف خودکار بازدیدهای مدیر)
+    if (window.location.search.includes("admin=1")) {
+        localStorage.setItem("hs_is_admin", "true");
+        alert("حالت مدیر فعال شد: از این پس بازدیدهای این مرورگر در آمار گوگل ثبت نمی‌شود.");
+    }
+
+    if (localStorage.getItem("hs_is_admin") !== "true") {
+        const gaScript = document.createElement("script");
+        gaScript.async = true;
+        gaScript.src = "https://googletagmanager.com" + "/gtag/js?id=G-EDMZ0JR4W6";
+        document.head.appendChild(gaScript);
+
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-EDMZ0JR4W6');
+    }
+
 
  });
