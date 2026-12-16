@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محاسبه‌گر آنلاین سهم درمانگران کلینیک کاردرمانی و گفتاردرمانی | هیراد سافت</title>
+    <meta name="description" content="ابزار رایگان محاسبه آنلاین پورسانت و سهم درمانگران کلینیک کاردرمانی و گفتاردرمانی به همراه محاسبه اختیاری مالیات و چاپ صورت‌حساب پایان ماه.">
+    <meta name="keywords" content="محاسبه سهم درمانگر کاردرمانی, محاسبه پورسانت گفتاردرمانی, نرم افزار کلینیک توانبخشی, هیراد سافت">
+    <link rel="icon" href="data:,">
+    <style>
+        @font-face { font-family: 'Vazirmatn'; src: url('Vazirmatn-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+        @font-face { font-family: 'Vazirmatn'; src: url('Vazirmatn-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+        :root { --primary: #2563eb; --primary-dark: #1e3a8a; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #e2e8f0; --success: #16a34a; --danger: #dc2626; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Vazirmatn', Tahoma, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.8; }
+        nav { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .brand { font-size: 20px; font-weight: 800; color: var(--primary-dark); display: flex; align-items: center; gap: 8px; }
+        .brand span { background: var(--primary); color: #fff; padding: 2px 10px; border-radius: 6px; font-size: 13px; }
+        .nav-links { display: flex; gap: 22px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; transition: 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        .nav-btn { background: var(--primary); color: #fff; padding: 8px 20px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600; }
+        .container { max-width: 980px; margin: 40px auto 70px; padding: 0 20px; }
+        .header-box { text-align: center; margin-bottom: 30px; }
+        .header-box h1 { font-size: 26px; font-weight: 900; color: var(--primary-dark); margin-bottom: 10px; }
+        .header-box p { color: var(--muted); font-size: 15px; max-width: 680px; margin: 0 auto; }
+        .calc-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 32px; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05); margin-bottom: 30px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 24px; }
+        .form-group label { display: block; font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+        .form-group input { width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 15px; outline: none; }
+        .form-group input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+        .tax-note { display: block; font-size: 12px; color: var(--primary); background: #eff6ff; padding: 6px 10px; border-radius: 8px; margin-top: 6px; line-height: 1.5; }
+        .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn-primary { background: var(--primary); color: #fff; border: none; padding: 12px 28px; border-radius: 10px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-secondary { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); padding: 12px 22px; border-radius: 10px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+        .result-section { display: none; margin-top: 30px; border-top: 2px dashed var(--border); padding-top: 28px; }
+        .table-responsive { overflow-x: auto; margin-bottom: 22px; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: center; }
+        th, td { padding: 12px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+        th { background: #f8fafc; color: var(--primary-dark); font-weight: 800; }
+        .badge-net { background: #dcfce7; color: var(--success); padding: 4px 10px; border-radius: 6px; font-weight: 800; }
+        .btn-del { background: #fee2e2; color: var(--danger); border: none; padding: 4px 10px; border-radius: 6px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; background: #f8fafc; padding: 20px; border-radius: 14px; border: 1px solid var(--border); }
+        .sum-item span { display: block; font-size: 13px; color: var(--muted); }
+        .sum-item strong { font-size: 17px; color: var(--primary-dark); }
+        .cta-banner { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; padding: 30px 24px; border-radius: 18px; text-align: center; margin-top: 35px; }
+        .cta-banner h3 { font-size: 20px; margin-bottom: 8px; }
+        .cta-banner p { color: rgba(255,255,255,0.92); font-size: 14px; margin-bottom: 18px; }
+        .cta-banner a { display: inline-block; background: #fff; color: var(--primary-dark); padding: 10px 26px; border-radius: 10px; text-decoration: none; font-weight: 800; font-size: 14px; }
+        @media print { nav, .calc-form-area, .btn-row, .btn-del, .no-print, .cta-banner, #main-footer { display: none !important; } .calc-card { box-shadow: none; border: none; padding: 0; } .result-section { display: block !important; border: none; margin-top: 0; padding-top: 0; } }
+    </style>
+</head>
+<body>
+    <div id="main-menu"></div>
+    <script src="menu.js"></script>
+    <main class="container">
+        <div class="header-box">
+            <h1>محاسبه‌گر آنلاین سهم درمانگران کلینیک توانبخشی</h1>
+            <p>درآمد جلسات کاردرمانی و گفتاردرمانی، سهم درمانگر، سهم کلینیک و کسورات مالیاتی پایان ماه را در چند ثانیه محاسبه و چاپ کنید.</p>
+        </div>
+        <div class="calc-card">
+            <div class="calc-form-area">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="therapistName">نام و نام خانوادگی درمانگر</label>
+                        <input type="text" id="therapistName" placeholder="مثلاً: خانم دکتر رضایی">
+                    </div>
+                    <div class="form-group">
+                        <label for="sessionCount">تعداد جلسات برگزارشده</label>
+                        <input type="number" id="sessionCount" min="1" placeholder="مثلاً: 45">
+                    </div>
+                    <div class="form-group">
+                        <label for="sessionFee">تعرفه هر جلسه (تومان)</label>
+                        <input type="number" id="sessionFee" min="1000" step="1000" placeholder="مثلاً: 450000">
+                    </div>
+                    <div class="form-group">
+                        <label for="sharePercent">درصد سهم درمانگر (%)</label>
+                        <input type="number" id="sharePercent" min="1" max="100" placeholder="مثلاً: 55">
+                    </div>
+                    <div class="form-group">
+                        <label for="taxPercent">درصد مالیات (اختیاری)</label>
+                        <input type="number" id="taxPercent" min="0" max="100" value="0">
+                        <span class="tax-note">اگر دستمزد درمانگر مشمول مالیات نمی‌شود، این عدد را دست نزنید (روی 0 بماند).</span>
+                    </div>
+                </div>
+                <div class="btn-row">
+                    <button type="button" class="btn-primary" onclick="addTherapist()">+ محاسبه و افزودن به جدول</button>
+                    <button type="button" class="btn-secondary" onclick="window.print()">چاپ صورت‌حساب (PDF)</button>
+                    <button type="button" class="btn-secondary" onclick="clearAll()">پاک کردن جدول</button>
+                </div>
+            </div>
+            <div class="result-section" id="resultSection">
+                <h2 style="font-size: 18px; color: var(--primary-dark); margin-bottom: 15px;">جدول تسویه‌حساب پایان ماه کلینیک</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>نام درمانگر</th>
+                                <th>تعداد جلسات</th>
+                                <th>جمع کل درآمد</th>
+                                <th>سهم کلینیک</th>
+                                <th>سهم ناخالص درمانگر</th>
+                                <th>کسر مالیات</th>
+                                <th>خالص پرداختی به درمانگر</th>
+                                <th class="no-print">حذف</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+                <div class="summary-cards">
+                    <div class="sum-item"><span>جمع کل درآمد جلسات:</span><strong id="totalRevenue">۰ تومان</strong></div>
+                    <div class="sum-item"><span>جمع کل سهم کلینیک:</span><strong id="totalClinicShare">۰ تومان</strong></div>
+                    <div class="sum-item"><span>جمع مالیات کسر شده:</span><strong id="totalTax">۰ تومان</strong></div>
+                    <div class="sum-item"><span>جمع خالص پرداختی به درمانگران:</span><strong id="totalNetPay" style="color: var(--success);">۰ تومان</strong></div>
+                </div>
+            </div>
+        </div>
+        <div class="cta-banner">
+            <h3>دیگر نیازی به شمردن دستی تعداد جلسات در پایان ماه نیست!</h3>
+            <p>در نرم‌افزار مدیریت کلینیک هیراد سافت، به محض ثبت حضور مراجع در تقویم پذیرش، سهم هر درمانگر و کسورات به صورت خودکار محاسبه می‌شود.</p>
+            <a href="contact.html">دریافت نسخه دمو نرم‌افزار هیراد سافت</a>
+        </div>
+    </main>
+    <div id="main-footer"></div>
+    <script>
+        let records = [];
+        function formatNum(num) { return Math.round(num).toLocaleString('fa-IR') + ' تومان'; }
+        function addTherapist() {
+            const name = document.getElementById('therapistName').value.trim() || 'درمانگر';
+            const sessions = parseFloat(document.getElementById('sessionCount').value);
+            const fee = parseFloat(document.getElementById('sessionFee').value);
+            const sharePct = parseFloat(document.getElementById('sharePercent').value);
+            const taxPct = parseFloat(document.getElementById('taxPercent').value) || 0;
+            if (!sessions || sessions <= 0 || !fee || fee <= 0 || !sharePct || sharePct <= 0 || sharePct > 100) {
+                alert('لطفاً تعداد جلسات، تعرفه جلسه و درصد سهم درمانگر را به درستی وارد کنید.');
+                return;
+            }
+            const grossRevenue = sessions * fee;
+            const therapistGross = (grossRevenue * sharePct) / 100;
+            const clinicShare = grossRevenue - therapistGross;
+            const taxAmount = (therapistGross * taxPct) / 100;
+            const therapistNet = therapistGross - taxAmount;
+            records.push({ name, sessions, grossRevenue, clinicShare, therapistGross, taxAmount, taxPct, therapistNet });
+            renderTable();
+            document.getElementById('therapistName').value = '';
+            document.getElementById('sessionCount').value = '';
+            document.getElementById('therapistName').focus();
+        }
+        function removeRecord(index) { records.splice(index, 1); renderTable(); }
+        function clearAll() { records = []; renderTable(); }
+        function renderTable() {
+            const resultSection = document.getElementById('resultSection');
+            const tbody = document.getElementById('tableBody');
+            if (records.length === 0) { resultSection.style.display = 'none'; return; }
+            resultSection.style.display = 'block';
+            tbody.innerHTML = '';
+            let sumRev = 0, sumClinic = 0, sumTax = 0, sumNet = 0;
+            records.forEach((item, index) => {
+                sumRev += item.grossRevenue; sumClinic += item.clinicShare; sumTax += item.taxAmount; sumNet += item.therapistNet;
+                const tr = document.createElement('tr');
+                tr.innerHTML = '<td><strong>' + item.name + '</strong></td>' +
+                    '<td>' + item.sessions.toLocaleString('fa-IR') + ' جلسه</td>' +
+                    '<td>' + formatNum(item.grossRevenue) + '</td>' +
+                    '<td>' + formatNum(item.clinicShare) + '</td>' +
+                    '<td>' + formatNum(item.therapistGross) + '</td>' +
+                    '<td>' + (item.taxPct > 0 ? formatNum(item.taxAmount) + ' (' + item.taxPct.toLocaleString('fa-IR') + '%)' : '۰ تومان') + '</td>' +
+                    '<td><span class="badge-net">' + formatNum(item.therapistNet) + '</span></td>' +
+                    '<td class="no-print"><button class="btn-del" onclick="removeRecord(' + index + ')">حذف</button></td>';
+                tbody.appendChild(tr);
+            });
+            document.getElementById('totalRevenue').innerText = formatNum(sumRev);
+            document.getElementById('totalClinicShare').innerText = formatNum(sumClinic);
+            document.getElementById('totalTax').innerText = formatNum(sumTax);
+            document.getElementById('totalNetPay').innerText = formatNum(sumNet);
+        }
+    </script>
+</body>
+</html>
