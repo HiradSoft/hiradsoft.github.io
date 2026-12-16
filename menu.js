@@ -266,7 +266,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (localStorage.getItem("hs_is_admin") !== "true") {
         const gaScript = document.createElement("script");
         gaScript.async = true;
-        gaScript.src = "https://googletagmanager.com" + "/gtag/js?id=G-EDMZ0JR4W6";
+        gaScript.src = "https://www.googletagmanager.com" + "/gtag/js?id=G-EDMZ0JR4W6";
         document.head.appendChild(gaScript);
 
         window.dataLayer = window.dataLayer || [];
