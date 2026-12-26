@@ -206,44 +206,19 @@ document.addEventListener("DOMContentLoaded", async function () {
     const footerPlaceholder = document.getElementById("main-footer");
     if (footerPlaceholder) {
         footerPlaceholder.innerHTML = `
-            <footer>
-                <div style="max-width: 900px; margin: 0 auto;">
-                    <p style="margin-bottom: 6px; font-weight: 700; color: #1e3a8a;">گروه نرم‌افزاری هیراد سافت (HiradSoft)</p>
-                    <p style="font-size: 13px;">تمامی حقوق مادی و معنوی این نرم‌افزار محفوظ است | پشتیبانی و دریافت دمو: 09124205641</p>
-                </div>
-            </footer>
-        `;
-    }
-        const floatStyle = document.createElement("style");
-    floatStyle.innerHTML = `
-        .hs-float-wrap { position: fixed; bottom: 22px; left: 22px; z-index: 9999; font-family: 'Vazirmatn', Tahoma, sans-serif; direction: rtl; }
-        .hs-float-btn { background: linear-gradient(135deg, #b91c1c, #ef4444); color: #fff; border: none; padding: 12px 20px; border-radius: 50px; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 25px rgba(239, 68, 68, 0.38); display: flex; align-items: center; gap: 8px; transition: 0.2s; }
-        .hs-float-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(239, 68, 68, 0.5); }
-        .hs-float-menu { display: none; flex-direction: column; gap: 8px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 12px; margin-bottom: 12px; box-shadow: 0 12px 30px rgba(0,0,0,0.12); min-width: 215px; }
-        .hs-float-menu.open { display: flex; }
-        .hs-float-item { display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: #0f172a; font-size: 13px; font-weight: 700; padding: 9px 12px; border-radius: 10px; background: #f8fafc; transition: 0.2s; }
-        .hs-float-item:hover { background: #eff6ff; color: #2563eb; }
-        .hs-badge-bale { background: #00b894; color: #fff; padding: 2px 7px; border-radius: 6px; font-size: 11px; }
-        .hs-badge-wa { background: #25d366; color: #fff; padding: 2px 7px; border-radius: 6px; font-size: 11px; }
-        .hs-badge-tel { background: #2563eb; color: #fff; padding: 2px 7px; border-radius: 6px; font-size: 11px; }
-        @media print { .hs-float-wrap { display: none !important; } }
-    `;
-    document.head.appendChild(floatStyle);
-
     const floatWrap = document.createElement("div");
     floatWrap.className = "hs-float-wrap";
     floatWrap.innerHTML = `
         <div class="hs-float-menu" id="hsFloatMenu">
-         <a href="https://ble.ir" target="_blank" rel="noopener" class="hs-float-item">
-
+            <a href="https://ble.ir" target="_blank" rel="noopener" class="hs-float-item" onclick="if(window.gtag)gtag('event','contact_bale');">
                 <span>پیام در پیام‌رسان بله</span>
-                 <span class="hs-badge-bale">@Hiradsoft</span>
+                <span class="hs-badge-bale">@Hiradsoft</span>
             </a>
-            <a href="https://wa.me" target="_blank" rel="noopener" class="hs-float-item">
+            <a href="https://wa.me" target="_blank" rel="noopener" class="hs-float-item" onclick="if(window.gtag)gtag('event','contact_whatsapp');">
                 <span>گفتگو در واتساپ</span>
                 <span class="hs-badge-wa">واتساپ</span>
             </a>
-            <a href="tel:09124205641" class="hs-float-item">
+            <a href="tel:09124205641" class="hs-float-item" onclick="if(window.gtag)gtag('event','contact_phone');">
                 <span>تماس تلفنی مستقیم</span>
                 <span class="hs-badge-tel">۰۹۱۲۴۲۰۵۶۴۱</span>
             </a>
@@ -256,8 +231,9 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     document.getElementById("hsFloatToggle").addEventListener("click", function() {
         document.getElementById("hsFloatMenu").classList.toggle("open");
+    });
 
-            // ۸. کد آمارگیر اختصاصی گوگل آنالیتیکس (با حذف خودکار بازدیدهای مدیر)
+    // ۸. کد آمارگیر اختصاصی گوگل آنالیتیکس (با حذف خودکار بازدیدهای مدیر)
     if (window.location.search.includes("admin=1")) {
         localStorage.setItem("hs_is_admin", "true");
         alert("حالت مدیر فعال شد: از این پس بازدیدهای این مرورگر در آمار گوگل ثبت نمی‌شود.");
@@ -266,14 +242,12 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (localStorage.getItem("hs_is_admin") !== "true") {
         const gaScript = document.createElement("script");
         gaScript.async = true;
-        gaScript.src = "https://www.googletagmanager.com" + "/gtag/js?id=G-EDMZ0JR4W6";
+        gaScript.src = "https://googletagmanager.com";
         document.head.appendChild(gaScript);
 
         window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-EDMZ0JR4W6');
+        window.gtag = function(){dataLayer.push(arguments);};
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-EDMZ0JR4W6');
     }
-
 });
- });
