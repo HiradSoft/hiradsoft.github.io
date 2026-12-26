@@ -206,15 +206,21 @@ document.addEventListener("DOMContentLoaded", async function () {
     const footerPlaceholder = document.getElementById("main-footer");
     if (footerPlaceholder) {
         footerPlaceholder.innerHTML = `
+                 <footer style="text-align: center; padding: 25px; color: #64748b; font-size: 13px; border-top: 1px solid #e2e8f0; background: #fff; margin-top: 50px;">
+             <p style="margin: 0;">تمامی حقوق برای <strong>گروه نرم‌افزاری هیراد سافت (HiradSoft)</strong> محفوظ است &copy; ۱۴۰۴</p>
+         </footer>
+     `;
+ }
+
     const floatWrap = document.createElement("div");
     floatWrap.className = "hs-float-wrap";
     floatWrap.innerHTML = `
         <div class="hs-float-menu" id="hsFloatMenu">
-            <a href="https://ble.ir" target="_blank" rel="noopener" class="hs-float-item" onclick="if(window.gtag)gtag('event','contact_bale');">
+            <a href="https://ble.ir/Hiradsoft" target="_blank" rel="noopener" class="hs-float-item" onclick="if(window.gtag)gtag('event','contact_bale');">
                 <span>پیام در پیام‌رسان بله</span>
                 <span class="hs-badge-bale">@Hiradsoft</span>
             </a>
-            <a href="https://wa.me" target="_blank" rel="noopener" class="hs-float-item" onclick="if(window.gtag)gtag('event','contact_whatsapp');">
+            <a href="https://wa.me/989124205641" target="_blank" rel="noopener" class="hs-float-item" onclick="if(window.gtag)gtag('event','contact_whatsapp');">
                 <span>گفتگو در واتساپ</span>
                 <span class="hs-badge-wa">واتساپ</span>
             </a>
@@ -242,7 +248,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (localStorage.getItem("hs_is_admin") !== "true") {
         const gaScript = document.createElement("script");
         gaScript.async = true;
-        gaScript.src = "https://googletagmanager.com";
+        gaScript.src = "https://googletagmanager.com/gtag/js?id=G-EDMZ0JR4W6";
         document.head.appendChild(gaScript);
 
         window.dataLayer = window.dataLayer || [];
